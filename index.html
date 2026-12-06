@@ -522,7 +522,42 @@
   #ai-close-btn:hover {
     color: #f8fafc;
   }
+.ai-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
 
+  #ai-expand-btn,
+  #ai-close-btn {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 5px 7px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  #ai-close-btn {
+    font-size: 20px;
+    padding: 2px 6px;
+  }
+
+  #ai-expand-btn:hover,
+  #ai-close-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+  }
+
+  #ai-chat-window.expanded {
+    width: 540px;
+    max-width: calc(100vw - 48px);
+    height: 700px;
+    max-height: calc(100vh - 120px);
+  }
   #ai-chat-messages {
     flex: 1;
     padding: 16px;
@@ -742,7 +777,10 @@
           <span>AI Representative · Online</span>
         </div>
       </div>
-      <button id="ai-close-btn" aria-label="Close chat">&times;</button>
+      <div class="ai-header-controls">
+        <button type="button" id="ai-expand-btn" aria-label="Expand chat box" title="Expand chat box">⛶</button>
+        <button type="button" id="ai-close-btn" aria-label="Close chat" title="Close chat">&times;</button>
+      </div>
     </div>
 
     <div id="ai-chat-messages">
@@ -790,6 +828,7 @@
   const launcherBtn = document.getElementById('ai-launcher-btn');
   const chatWindow = document.getElementById('ai-chat-window');
   const closeBtn = document.getElementById('ai-close-btn');
+  const expandBtn = document.getElementById('ai-expand-btn');
   const sendBtn = document.getElementById('ai-send-btn');
   const userInput = document.getElementById('ai-user-input');
   const chatMessages = document.getElementById('ai-chat-messages');
@@ -824,6 +863,13 @@ de: {
   closeBtn.addEventListener('click', () => {
     chatWindow.style.display = 'none';
   });
+  expandBtn.addEventListener('click', () => {
+  const isExpanded = chatWindow.classList.toggle('expanded');
+  expandBtn.textContent = isExpanded ? '🗗' : '⛶';
+  expandBtn.setAttribute('aria-label', isExpanded ? 'Restore chat box size' : 'Expand chat box');
+  expandBtn.setAttribute('title', isExpanded ? 'Restore chat box size' : 'Expand chat box');
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+});
 
   function appendMessage(text, sender) {
     const msgDiv = document.createElement('div');
