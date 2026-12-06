@@ -1044,3 +1044,21 @@ h1 {
     grid-template-columns: 1fr;
   }
 }
+
+.factlens-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid #38bdf8;
+  color: #38bdf8 !important;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.factlens-nav-btn:hover {
+  background: #38bdf8;
+  color: #0b0f17 !important;
+}
