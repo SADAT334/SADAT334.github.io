@@ -404,7 +404,7 @@
   </script>
   <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
- <!-- === SADAT'S AI ASSISTANT CHAT WIDGET (FASTAPI + CONTACT POPUP) === -->
+<!-- === SADAT'S AI ASSISTANT CHAT WIDGET (FASTAPI + CONTACT POPUP) === -->
 <style>
   #sadat-ai-widget {
     position: fixed;
@@ -415,10 +415,10 @@
   }
 
   #ai-launcher-btn {
-    width: 64px;
-    height: 64px;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
-    border: 2px solid rgba(16, 185, 129, 0.5);
+    border: 2.5px solid rgba(16, 185, 129, 0.72);
     cursor: pointer;
     background: #0b0f19;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
@@ -427,9 +427,9 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  #ai-launcher-btn:hover {
-    transform: scale(1.06);
-    box-shadow: 0 12px 32px rgba(16, 185, 129, 0.35);
+#ai-launcher-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 32px rgba(16, 185, 129, 0.35), 0 0 0 4px rgba(16, 185, 129, 0.22);
   }
 
   #ai-launcher-btn img {
@@ -489,15 +489,15 @@
     gap: 12px;
   }
 
-  .ai-header-info img {
-    width: 38px;
-    height: 38px;
+.ai-header-info img {
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     object-fit: cover;
     object-position: center 20%;
-    border: 1px solid rgba(16, 185, 129, 0.5);
+    border: 2px solid rgba(16, 185, 129, 0.72);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
   }
-
   .ai-header-text h4 {
     margin: 0;
     color: #f8fafc;
@@ -555,6 +555,44 @@
     color: #ffffff;
     align-self: flex-end;
     border-bottom-right-radius: 4px;
+  }
+
+  .ai-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .ai-choice-btn {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ai-choice-btn:hover {
+    background: rgba(16, 185, 129, 0.28);
+  }
+
+  .ai-download-btn {
+    display: inline-block;
+    margin-top: 8px;
+    background: #10b981;
+    color: #030712;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .ai-download-btn:hover {
+    background: #34d399;
   }
 
   #ai-chat-input-area {
@@ -747,7 +785,7 @@
 
 <!-- Widget Logic Script -->
 <script>
-  const API_BASE_URL = "https://my-website-chat-bot.onrender.com";// <-- Replace with your live Render URL
+  const API_BASE_URL = "https://my-website-chat-bot.onrender.com";
 
   const launcherBtn = document.getElementById('ai-launcher-btn');
   const chatWindow = document.getElementById('ai-chat-window');
@@ -760,8 +798,22 @@
   const contactForm = document.getElementById('ai-contact-form');
   const contactSkipBtn = document.getElementById('ai-contact-skip');
 
+  const RESUME_FILES = {
+    en: {
+      label: "Download Sadat's Resume (English PDF)",
+      url: "Assets/Resume_Sadat_Mahmud.pdf",
+      filename: "Resume_Sadat_Mahmud.pdf"
+    },
+    de: {
+      label: "Lebenslauf herunterladen (Deutsch PDF)",
+      url: "Assets/Lebenslauf_Sadat_Mahmud.pdf",
+      filename: "Lebenslauf_Sadat_Mahmud.pdf"
+    }
+  };
+
   let chatHistory = [];
   let contactPopupShown = sessionStorage.getItem('karoline_contact_shown') === 'true';
+  let resumeFlowState = 'idle';
 
   launcherBtn.addEventListener('click', () => {
     const isVisible = chatWindow.style.display === 'flex';
@@ -780,6 +832,68 @@
     chatMessages.appendChild(msgDiv);
     chatMessages.scrollTop = chatMessages.scrollHeight;
     return msgDiv;
+  }
+
+  function appendLanguagePromptBubble() {
+    const box = document.createElement('div');
+    box.classList.add('ai-message', 'bot');
+    box.innerHTML = `
+      <div>Happy to pull that up for you. In what language would you like Sadat's resume?</div>
+      <div class="ai-actions-row">
+        <button type="button" class="ai-choice-btn" data-lang="en">English</button>
+        <button type="button" class="ai-choice-btn" data-lang="de">Deutsch</button>
+      </div>
+    `;
+
+    box.querySelectorAll('.ai-choice-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        const file = RESUME_FILES[lang];
+
+        const userPick = document.createElement('div');
+        userPick.classList.add('ai-message', 'user');
+        userPick.textContent = lang === 'de' ? 'Deutsch' : 'English';
+        chatMessages.appendChild(userPick);
+
+        const dlCard = document.createElement('div');
+        dlCard.classList.add('ai-message', 'bot');
+        dlCard.innerHTML = `
+          <div>${
+            lang === 'de'
+              ? 'Alles klar—hier ist Sadats Lebenslauf auf Deutsch zum direkten Herunterladen:'
+              : 'Got it—here is Sadat’s English resume ready to download directly:'
+          }</div>
+          <a href="${file.url}" download="${file.filename}" class="ai-download-btn">${file.label}</a>
+        `;
+        chatMessages.appendChild(dlCard);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        resumeFlowState = 'idle';
+      });
+    });
+
+    chatMessages.appendChild(box);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    resumeFlowState = 'language_shown';
+  }
+
+  function handleConversationalResumeFlow(userText) {
+    const clean = userText.trim().toLowerCase();
+    const askedForResume = /\b(cv|resume|lebenslauf)\b/.test(clean);
+    const saidYes = /^(yes|yeah|yep|yup|sure|please|pls|ok|okay|go ahead|yes please|ja|gerne|bitte)\b/.test(clean)
+      || /\b(want it|need it|give me|send it|share it|yes i do)\b/.test(clean);
+
+    if (resumeFlowState === 'offered' && saidYes) {
+      appendLanguagePromptBubble();
+      return;
+    }
+
+    if (askedForResume) {
+      if (saidYes) {
+        appendLanguagePromptBubble();
+        return;
+      }
+      resumeFlowState = 'offered';
+    }
   }
 
   function showContactPopupOnce() {
@@ -816,12 +930,11 @@
 
       typingEl.remove();
       appendMessage(reply, 'bot');
+      handleConversationalResumeFlow(text);
 
-      // Keep history in FastAPI format
       chatHistory.push({ role: 'user', content: text });
       chatHistory.push({ role: 'assistant', content: reply });
 
-      // Trigger the optional contact popup right after the first exchange
       showContactPopupOnce();
 
     } catch (err) {
@@ -831,7 +944,6 @@
     }
   }
 
-  // Wire up Send button and Enter key
   sendBtn.addEventListener('click', handleSendMessage);
   userInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
@@ -840,7 +952,6 @@
     }
   });
 
-  // Handle Optional Contact Form Submission
   contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const payload = {
@@ -868,7 +979,6 @@
     userInput.focus();
   });
 
-  // Handle Skip & Chat Anonymously
   contactSkipBtn.addEventListener('click', () => {
     contactPopup.style.display = 'none';
     userInput.focus();
