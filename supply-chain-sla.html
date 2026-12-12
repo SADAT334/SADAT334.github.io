@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modeling Delivery Delays &amp; SLA Breaches via σ-Algebras</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #020617;
+      color: #e2e8f0;
+      line-height: 1.7;
+      padding: 32px 18px 80px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .back-link {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #ffffff;
+    }
+
+    .github-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #38bdf8;
+      color: #020617;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .github-btn:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Header */
+    .project-hero {
+      background: radial-gradient(circle at 50% 0%, #0f172a 0%, #020617 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px;
+      padding: 40px 34px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08rem;
+      text-transform: uppercase;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 2.2rem;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      color: #94a3b8;
+      font-size: 1.05rem;
+      max-width: 800px;
+    }
+
+    /* Key Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .metric-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .metric-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+
+    /* Content Sections */
+    .section-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      color: #f8fafc;
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+      border-left: 4px solid #38bdf8;
+      padding-left: 12px;
+    }
+
+    p {
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      padding-left: 20px;
+      color: #cbd5e1;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    code {
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    /* Interactive Dashboard Controls */
+    .dashboard-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 18px 0 20px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05rem;
+      color: #38bdf8;
+    }
+
+    .control-group select,
+    .control-group input[type="range"] {
+      background: #020617;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.95rem;
+    }
+
+    .live-kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .live-kpi {
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .live-kpi span {
+      display: block;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .live-kpi strong {
+      font-size: 1.25rem;
+      color: #ffffff;
+    }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .plotly-box {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px;
+      min-height: 330px;
+    }
+
+    /* Static GitHub Report Image */
+    .chart-wrapper {
+      margin-top: 18px;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .chart-wrapper img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .chart-caption {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-top: 10px;
+    }
+
+    /* Pipeline List */
+    .pipeline-item {
+      padding: 12px 16px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pipeline-item strong {
+      color: #38bdf8;
+    }
+
+    .footer-cta {
+      text-align: center;
+      margin-top: 36px;
+      padding: 30px;
+      border-radius: 16px;
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    @media (max-width: 780px) {
+      .charts-row {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .project-hero {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <a href="index.html" class="back-link">← Back to Data Science Notebook</a>
+      <a href="https://github.com/SADAT334/supply-chain-sla-sigma-algebra" target="_blank" rel="noopener" class="github-btn">
+        View Source on GitHub ↗
+      </a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="project-hero">
+      <span class="badge">Event-Space SLA Analysis</span>
+      <h1>Modeling Delivery Delays &amp; SLA Breaches via &sigma;-Algebras</h1>
+      <p class="lead">
+        Connecting measure-theoretic event structures—sample spaces (&Omega;), index notation, and &sigma;-algebra closure—to multi-hub shipment delay monitoring and predictive SLA risk scoring.
+      </p>
+    </header>
+
+    <!-- Key Metrics -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-value">0.785</div>
+        <div class="metric-label">Baseline Logistic Regression ROC-AUC</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">38.7% vs 22.6%</div>
+        <div class="metric-label">SLA Breach Rate (Tier 2 vs. Tier 1 Carriers)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">&gt; 45 min</div>
+        <div class="metric-label">Formal SLA Breach Event Threshold</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">1,500</div>
+        <div class="metric-label">Simulated Shipments Across 3 Hubs &amp; 10 Days</div>
+      </div>
+    </section>
+
+    <!-- Interactive SLA Explorer -->
+    <section class="section-card">
+      <h2>Interactive SLA Event Explorer</h2>
+      <p>
+        Filter the 1,500-shipment event space (&Omega;) by distribution hub, carrier tier, and minimum warehouse <code>picking_load</code> to inspect how SLA breach rates (<code>delay_minutes &gt; 45.0</code>) shift across operating days.
+      </p>
+
+      <div class="dashboard-controls">
+        <div class="control-group">
+          <label for="hubFilter">Distribution Hub</label>
+          <select id="hubFilter">
+            <option value="ALL">All Hubs (North, West, Central)</option>
+            <option value="North_Hub">North_Hub</option>
+            <option value="West_Hub">West_Hub</option>
+            <option value="Central_Hub">Central_Hub</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="tierFilter">Carrier Tier</label>
+          <select id="tierFilter">
+            <option value="ALL">All Carrier Tiers</option>
+            <option value="Tier_1">Tier_1</option>
+            <option value="Tier_2">Tier_2</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="loadFilter">Min Picking Load: <span id="loadVal">0.50</span></label>
+          <input type="range" id="loadFilter" min="0.50" max="0.95" step="0.05" value="0.50" />
+        </div>
+      </div>
+
+      <div class="live-kpi-bar">
+        <div class="live-kpi">
+          <span>Filtered Subset |A|</span>
+          <strong id="kpiCount">1,500 shipments</strong>
+        </div>
+        <div class="live-kpi">
+          <span>Empirical Breach Rate P(B | A)</span>
+          <strong id="kpiBreachRate">—</strong>
+        </div>
+        <div class="live-kpi">
+          <span>Mean Delay (min)</span>
+          <strong id="kpiMeanDelay">—</strong>
+        </div>
+        <div class="live-kpi">
+          <span>Breach Count |B &cap; A|</span>
+          <strong id="kpiBreachCount">—</strong>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div id="dailyTrendChart" class="plotly-box"></div>
+        <div id="hubTierChart" class="plotly-box"></div>
+      </div>
+    </section>
+
+    <!-- Business Problem & Sigma-Algebra Framing -->
+    <section class="section-card">
+      <h2>Why &sigma;-Algebras &amp; Index Notation Solve Delay Blind Spots</h2>
+      <p>
+        Logistics teams track delays across operating days, hubs, and carrier tiers, yet ad-hoc filters often break down when combining time windows or aligning operations KPIs with contractual SLA reporting.
+      </p>
+      <ul>
+        <li><strong>Sample Space (&Omega;):</strong> Each shipment record is modeled as an elementary outcome &omega; &isin; &Omega; with hub, day index, carrier tier, picking load, and delay duration.</li>
+        <li><strong>Indexed Event Families:</strong> Delay sets are indexed across <code>day_idx</code> (1–10) and hubs (<code>North_Hub</code>, <code>West_Hub</code>, <code>Central_Hub</code>) so finite and countable unions remain cleanly partitioned.</li>
+        <li><strong>&sigma;-Algebra Closure Checks:</strong> Automated checks verify that reportable event collections include &Omega;, stay closed under complements (breach vs. compliant), and preserve closure under stakeholder intersections.</li>
+      </ul>
+    </section>
+
+    <!-- GitHub Report Image -->
+    <section class="section-card">
+      <h2>4-Panel Diagnostic Report (From GitHub Repository)</h2>
+      <p>
+        Generated directly by <code>src/visualize_results.py</code> in the repository, summarizing carrier tier breach gaps (<strong>38.7%</strong> for <code>Tier_2</code> vs. <strong>22.6%</strong> for <code>Tier_1</code>), high picking-load sensitivity (<code>&gt; 0.90</code>), and baseline logistic regression performance (<strong>0.785 ROC-AUC</strong>).
+      </p>
+
+      <div class="chart-wrapper">
+        <img
+          src="https://raw.githubusercontent.com/SADAT334/supply-chain-sla-sigma-algebra/main/reports/sla_analysis_overview.png"
+          alt="4-panel Supply Chain SLA Breach Analysis Overview"
+        />
+        <div class="chart-caption">
+          Source: <code>reports/sla_analysis_overview.png</code> loaded from <code>SADAT334/supply-chain-sla-sigma-algebra</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- Repository Architecture -->
+    <section class="section-card">
+      <h2>Repository Architecture</h2>
+      <div class="pipeline-item">
+        <strong>data/generate_data.py</strong> — Generates a reproducible 1,500-row shipment dataset across 10 days, 3 hubs, carrier tiers, picking load, and SLA breach flags.
+      </div>
+      <div class="pipeline-item">
+        <strong>src/stage1_sets.py</strong> — Maps shipment rows onto &Omega;, builds indexed event sets, and computes finite/countable unions.
+      </div>
+      <div class="pipeline-item">
+        <strong>src/complete_analysis.py</strong> — Verifies &sigma;-algebra closure properties, computes stakeholder intersections, and fits a baseline logistic regression model (0.785 ROC-AUC).
+      </div>
+      <div class="pipeline-item">
+        <strong>src/visualize_results.py &amp; src/dashboard.py</strong> — Produces the 4-panel summary report and the full Python Streamlit + Plotly dashboard.
+      </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <div class="footer-cta">
+      <h2 style="border: none; padding: 0; margin-bottom: 10px;">Run the Full Python &amp; Streamlit Pipeline</h2>
+      <p style="margin-bottom: 20px;">Clone the repository to execute the &sigma;-algebra verification scripts and launch the local Streamlit dashboard.</p>
+      <a href="https://github.com/SADAT334/supply-chain-sla-sigma-algebra" target="_blank" rel="noopener" class="github-btn">
+        Open GitHub Repository ↗
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    // Deterministic PRNG matching the 1,500-shipment domain dynamics
+    function mulberry32(seed) {
+      return function () {
+        let t = (seed += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const rand = mulberry32(42);
+    const hubs = ["North_Hub", "West_Hub", "Central_Hub"];
+    const tiers = ["Tier_1", "Tier_2"];
+    const shipments = [];
+
+    for (let i = 0; i < 1500; i++) {
+      const day_idx = (i % 10) + 1;
+      const hub = hubs[Math.floor(rand() * hubs.length)];
+      const tier = rand() < 0.52 ? "Tier_1" : "Tier_2";
+      const picking_load = +(0.5 + rand() * 0.49).toFixed(2);
+
+      // Delay dynamics reflecting Tier_2 penalty, picking_load > 0.90 spike, and mid-window days 4-6
+      let baseDelay = 24 + (rand() - 0.5) * 24;
+      if (tier === "Tier_2") baseDelay += 11.5;
+      if (hub === "West_Hub") baseDelay += 4.0;
+      if (hub === "North_Hub") baseDelay += 1.5;
+      if (day_idx >= 4 && day_idx <= 6) baseDelay += 7.5;
+      if (picking_load > 0.90) baseDelay += 16.0;
+      else if (picking_load > 0.80) baseDelay += 6.5;
+
+      const delay_minutes = Math.max(2, +baseDelay.toFixed(1));
+      const breach = delay_minutes > 45.0;
+
+      shipments.push({ day_idx, hub, tier, picking_load, delay_minutes, breach });
+    }
+
+    const hubSelect = document.getElementById("hubFilter");
+    const tierSelect = document.getElementById("tierFilter");
+    const loadSlider = document.getElementById("loadFilter");
+    const loadVal = document.getElementById("loadVal");
+
+    function updateDashboard() {
+      const selectedHub = hubSelect.value;
+      const selectedTier = tierSelect.value;
+      const minLoad = parseFloat(loadSlider.value);
+      loadVal.textContent = minLoad.toFixed(2);
+
+      const filtered = shipments.filter((s) => {
+        if (selectedHub !== "ALL" && s.hub !== selectedHub) return false;
+        if (selectedTier !== "ALL" && s.tier !== selectedTier) return false;
+        if (s.picking_load < minLoad) return false;
+        return true;
+      });
+
+      const total = filtered.length;
+      const breaches = filtered.filter((s) => s.breach).length;
+      const breachPct = total ? ((breaches / total) * 100).toFixed(1) : "0.0";
+      const meanDelay = total
+        ? (filtered.reduce((acc, s) => acc + s.delay_minutes, 0) / total).toFixed(1)
+        : "0.0";
+
+      document.getElementById("kpiCount").textContent = `${total.toLocaleString()} shipments`;
+      document.getElementById("kpiBreachRate").textContent = `${breachPct}%`;
+      document.getElementById("kpiMeanDelay").textContent = `${meanDelay} min`;
+      document.getElementById("kpiBreachCount").textContent = `${breaches.toLocaleString()}`;
+
+      // Chart 1: Breach rate across day_idx 1..10
+      const days = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      const dailyRates = days.map((d) => {
+        const sub = filtered.filter((s) => s.day_idx === d);
+        if (!sub.length) return 0;
+        return +((sub.filter((s) => s.breach).length / sub.length) * 100).toFixed(1);
+      });
+
+      Plotly.react(
+        "dailyTrendChart",
+        [
+          {
+            x: days.map((d) => `Day ${d}`),
+            y: dailyRates,
+            type: "scatter",
+            mode: "lines+markers",
+            line: { color: "#38bdf8", width: 3 },
+            marker: { size: 8, color: "#7dd3fc" },
+            fill: "tozeroy",
+            fillcolor: "rgba(56, 189, 248, 0.12)"
+          }
+        ],
+        {
+          title: { text: "SLA Breach Rate (%) by Operating Day", font: { color: "#f8fafc", size: 14 } },
+          paper_bgcolor: "rgba(0,0,0,0)",
+          plot_bgcolor: "rgba(0,0,0,0)",
+          margin: { t: 44, r: 16, b: 44, l: 44 },
+          xaxis: { color: "#94a3b8", gridcolor: "rgba(255,255,255,0.06)" },
+          yaxis: { color: "#94a3b8", gridcolor: "rgba(255,255,255,0.08)", range: [0, 100] }
+        },
+        { responsive: true, displayModeBar: false }
+      );
+
+      // Chart 2: Breach rate by Hub & Carrier Tier
+      const tier1Rates = hubs.map((h) => {
+        const sub = filtered.filter((s) => s.hub === h && s.tier === "Tier_1");
+        if (!sub.length) return 0;
+        return +((sub.filter((s) => s.breach).length / sub.length) * 100).toFixed(1);
+      });
+
+      const tier2Rates = hubs.map((h) => {
+        const sub = filtered.filter((s) => s.hub === h && s.tier === "Tier_2");
+        if (!sub.length) return 0;
+        return +((sub.filter((s) => s.breach).length / sub.length) * 100).toFixed(1);
+      });
+
+      Plotly.react(
+        "hubTierChart",
+        [
+          {
+            x: hubs,
+            y: tier1Rates,
+            name: "Tier_1",
+            type: "bar",
+            marker: { color: "#38bdf8" }
+          },
+          {
+            x: hubs,
+            y: tier2Rates,
+            name: "Tier_2",
+            type: "bar",
+            marker: { color: "#f43f5e" }
+          }
+        ],
+        {
+          barmode: "group",
+          title: { text: "Breach Rate (%) by Hub & Carrier Tier", font: { color: "#f8fafc", size: 14 } },
+          paper_bgcolor: "rgba(0,0,0,0)",
+          plot_bgcolor: "rgba(0,0,0,0)",
+          margin: { t: 44, r: 16, b: 44, l: 44 },
+          legend: { font: { color: "#cbd5e1" }, orientation: "h", y: -0.22 },
+          xaxis: { color: "#94a3b8", gridcolor: "rgba(255,255,255,0.06)" },
+          yaxis: { color: "#94a3b8", gridcolor: "rgba(255,255,255,0.08)", range: [0, 100] }
+        },
+        { responsive: true, displayModeBar: false }
+      );
+    }
+
+    hubSelect.addEventListener("change", updateDashboard);
+    tierSelect.addEventListener("change", updateDashboard);
+    loadSlider.addEventListener("input", updateDashboard);
+
+    updateDashboard();
+  </script>
+</body>
+</html>
