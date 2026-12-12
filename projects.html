@@ -2,9 +2,35 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Projects & Case Studies | Sadat Mahmud</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects &amp; Case Studies | Sadat Mahmud</title>
     <!-- Link to your main stylesheet to ensure theme consistency -->
     <link rel="stylesheet" href="style.css"> 
+    <style>
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .projects-grid .bento-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .projects-grid .bento-box:hover {
+            transform: translateY(-4px);
+            border-color: #38bdf8 !important;
+        }
+
+        @media (max-width: 720px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -13,23 +39,37 @@
         <!-- Your navigation/header code here -->
     </header>
 
-    <main class="section" style="max-width: 800px; margin: 100px auto; padding: 20px;">
-        <h2 class="glitch-title" style="text-align: center; margin-bottom: 40px;">Projects & Case Studies</h2>
+    <main class="section" style="max-width: 960px; margin: 100px auto; padding: 20px;">
+        <h2 class="glitch-title" style="text-align: center; margin-bottom: 40px;">Projects &amp; Case Studies</h2>
 
         <!-- Data Science Section (Bento Matrix Style) -->
         <section class="bento-matrix" style="margin-bottom: 50px;">
             <h3 style="color: #38bdf8; margin-bottom: 20px;">Data Science Pipelines</h3>
             
-            <div class="bento-box" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); padding: 30px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);">
-                <h4>Concrete Strength Analysis</h4>
-                <p style="line-height: 1.6; color: #cbd5e1;">Predictive regression modeling for construction engineering optimization.</p>
-                <a href="project-concrete.html" class="btn" style="color: #10b981; text-decoration: none; font-weight: bold;">View Case Study →</a>
+            <div class="projects-grid">
+                <!-- Card 1: Concrete Strength Analysis -->
+                <div class="bento-box" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); padding: 30px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div>
+                        <h4>Concrete Strength Analysis</h4>
+                        <p style="line-height: 1.6; color: #cbd5e1; margin: 12px 0 20px;">Predictive regression modeling for construction engineering optimization.</p>
+                    </div>
+                    <a href="project-concrete.html" class="btn" style="color: #10b981; text-decoration: none; font-weight: bold;">View Case Study →</a>
+                </div>
+
+                <!-- Card 2: Supply Chain SLA Risk Monitoring -->
+                <div class="bento-box" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); padding: 30px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div>
+                        <h4>Supply Chain SLA Risk Monitoring via &sigma;-Algebras</h4>
+                        <p style="line-height: 1.6; color: #cbd5e1; margin: 12px 0 20px;">Measure-theoretic event modeling (&Omega;, index notation, &sigma;-algebra closure) and logistic regression SLA breach prediction (0.785 ROC-AUC).</p>
+                    </div>
+                    <a href="supply-chain-sla.html" class="btn" style="color: #10b981; text-decoration: none; font-weight: bold;">View Case Study →</a>
+                </div>
             </div>
         </section>
 
         <!-- Placeholder for future sections -->
         <section class="bento-matrix">
-            <h3 style="color: #38bdf8; margin-bottom: 20px;">Research & Development</h3>
+            <h3 style="color: #38bdf8; margin-bottom: 20px;">Research &amp; Development</h3>
             <div class="bento-box" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); padding: 20px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);">
                 <p style="color: #94a3b8;">Additional research projects coming soon...</p>
             </div>
