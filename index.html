@@ -97,7 +97,7 @@
         <div class="card">
           <h3 data-i18n="mission_title">Mission</h3>
           <p class="card-text" data-i18n="mission_text">
-            I don't just analyze data,I uncover the stories your business didn't know it was telling.
+            I don't just analyze data, I uncover the stories your business didn't know it was telling.
             Every number has a narrative, and every insight begins with a hidden story worth revealing.
           </p>
         </div>
@@ -798,8 +798,8 @@
     },
     de: {
       label: "Lebenslauf herunterladen (Deutsch PDF)",
-      url: "Assets/Lebenslauf_Sadat_Mahmud.pdf",
-      filename: "Lebenslauf_Sadat_Mahmud.pdf"
+      url: "Assets/Lebenslauf_Sadat_Mahmud-4.pdf",
+      filename: "Lebenslauf_Sadat_Mahmud-4.pdf"
     }
   };
 
@@ -807,10 +807,17 @@
   let contactPopupShown = sessionStorage.getItem('karoline_contact_shown') === 'true';
   let resumeFlowState = 'idle';
 
+  function warmUpBackend() {
+    fetch(`${API_BASE_URL}/`, { method: 'GET', mode: 'no-cors' }).catch(() => {});
+  }
+
   launcherBtn.addEventListener('click', () => {
     const isVisible = chatWindow.style.display === 'flex';
     chatWindow.style.display = isVisible ? 'none' : 'flex';
-    if (!isVisible) userInput.focus();
+    if (!isVisible) {
+      userInput.focus();
+      warmUpBackend();
+    }
   });
 
   closeBtn.addEventListener('click', () => {
@@ -897,6 +904,34 @@
     }, 650);
   }
 
+  async function fetchChatWithRetry(payload, retries = 1) {
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        const res = await fetch(`${API_BASE_URL}/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          if (attempt < retries && [502, 503, 504].includes(res.status)) {
+            await new Promise((r) => setTimeout(r, 2000));
+            continue;
+          }
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        return await res.json();
+      } catch (err) {
+        if (attempt < retries) {
+          await new Promise((r) => setTimeout(r, 2000));
+          continue;
+        }
+        throw err;
+      }
+    }
+  }
+
   async function handleSendMessage() {
     const text = userInput.value.trim();
     if (!text) return;
@@ -907,17 +942,10 @@
     const typingEl = appendMessage("Karoline is typing...", 'bot');
 
     try {
-      const res = await fetch(`${API_BASE_URL}/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: text,
-          history: chatHistory
-        })
+      const data = await fetchChatWithRetry({
+        message: text,
+        history: chatHistory
       });
-
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
       const reply = data.reply || "I've passed your message along to Sadat!";
 
       typingEl.remove();
