@@ -3,16 +3,16 @@
 <head>
   <!-- Basic character encoding (supports standard emojis and language configurations) -->
   <meta charset="UTF-8" />
-  
+
   <!-- Critical metadata layout scale configuration for perfect responsive mobile renders -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
+
   <!-- Primary browser application title layout element -->
   <title>Sadat Mahmud | Data & Insights Portfolio</title>
-  
+
   <!-- Calendly Core Widget UI Layout Styling Matrix -->
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-  
+
   <!-- Links our updated custom glassmorphic layout stylesheet -->
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -48,14 +48,14 @@
       <span class="logo-text">Sadat Mahmud</span>
     </div>
 
-    <nav class="main-nav">
-      <button class="nav-link" id="home-btn" data-i18n="nav_home">Home</button>
-      <button class="nav-link" data-target="#about" data-i18n="nav_about">About</button>
-      <a href="projects.html" class="nav-link" data-i18n="nav_projects">Projects & Case Studies</a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <button type="button" class="nav-link" id="home-btn" data-i18n="nav_home">Home</button>
+      <button type="button" class="nav-link" data-target="#about" data-i18n="nav_about">About</button>
+      <a href="projects.html" class="nav-link" data-i18n="nav_projects">Projects &amp; Case Studies</a>
       <a href="blog.html" class="nav-link" data-i18n="nav_blog">Blog Posts</a>
       <a href="gallery.html" class="nav-link" data-i18n="nav_gallery">Photo Gallery</a>
-      <a href="factlens/" class="nav-link factlens-nav-btn">FactLens </a>
-      <button class="nav-link" data-target="#contact" data-i18n="nav_contact">Contact</button>
+      <a href="factlens/" class="nav-link factlens-nav-btn">FactLens</a>
+      <button type="button" class="nav-link" data-target="#contact" data-i18n="nav_contact">Contact</button>
     </nav>
 
     <div id="google_translate_element"></div>
@@ -68,7 +68,7 @@
   <main>
     <section class="hero" id="home">
       <div class="hero-content">
-        
+
         <div class="hero-text">
           <h1 data-i18n="hero_heading">Data, stories, and meaningful decisions.</h1>
           <p class="hero-subtitle" data-i18n="hero_subtitle">
@@ -93,7 +93,7 @@
       <!-- SECTION E: MISSION & VISION BLOCK CONTAINERS                                 -->
       <!-- ============================================================================ -->
       <div class="mission-vision">
-        
+
         <div class="card">
           <h3 data-i18n="mission_title">Mission</h3>
           <p class="card-text" data-i18n="mission_text">
@@ -105,7 +105,7 @@
         <div class="card">
           <h3 data-i18n="vision_title">Vision</h3>
           <p class="card-text" data-i18n="vision_text">
-            A future where data is not only collected but deeply understood and applied ethically 
+            A future where data is not only collected but deeply understood and applied ethically
             driving human-centered innovation and empowering businesses and society to make informed,
             impactful decisions.
           </p>
@@ -118,14 +118,14 @@
       <!-- SECTION F: DATA INTERFACE TOOLKIT                                           -->
       <!-- ============================================================================ -->
       <div class="toolkit">
-        
+
         <div class="toolkit-item weather-card" id="weather-card">
-          
+
           <div class="wc-top">
             <div>
               <div class="wc-city-row">
                 <span class="wc-city" id="wc-city">📍 Dortmund, DE</span>
-                <button class="wc-locate-btn" id="wc-locate-btn" title="Use my location">⊙ Use my location</button>
+                <button type="button" class="wc-locate-btn" id="wc-locate-btn" title="Use my location">⊙ Use my location</button>
               </div>
               <div class="wc-condition" id="wc-condition">Connecting telemetry...</div>
             </div>
@@ -163,7 +163,7 @@
                 <div class="wc-dot" id="wc-dot"></div>
               </div>
             </div>
-            <div class="wc-sun-item" style="text-align:right;">
+            <div class="wc-sun-item wc-sun-end">
               <div class="wc-sun-label">🌇 Sunset</div>
               <div class="wc-sun-val" id="wc-sunset">--:--</div>
             </div>
@@ -175,7 +175,7 @@
         <div class="toolkit-item">
           <h3 data-i18n="schedule_title">Book a Consultation Slot</h3>
           <p class="card-text" data-i18n="schedule_text">Coordinate an analytical mapping session directly through Calendly.</p>
-          <button id="schedule-button" data-i18n="schedule_btn">Initialize Portal</button>
+          <button type="button" id="schedule-button" data-i18n="schedule_btn">Initialize Portal</button>
         </div>
 
       </div>
@@ -186,7 +186,7 @@
       <!-- ============================================================================ -->
       <div class="resume-buttons">
         <a href="Assets/Resume_Sadat_Mahmud_EN.pdf" class="btn" download data-i18n="resume_en">Download Resume</a>
-        <a href="Assets/Lebenslauf_Sadat_Mahmud-4.pdf" class="btn outline" download data-i18n="resume_de"> Lebenslauf Herunterladen</a>
+        <a href="Assets/Lebenslauf_Sadat_Mahmud-4.pdf" class="btn outline" download data-i18n="resume_de">Lebenslauf Herunterladen</a>
       </div>
     </section>
 
@@ -195,7 +195,7 @@
     <!-- SECTION H: ARTISTIC BIOGRAPHICAL BENTO MATRIX (ABOUT ME)                     -->
     <!-- ============================================================================ -->
     <section id="about" class="section cosmic-about">
-      
+
       <div class="about-header-group">
         <h2 class="glitch-title" data-i18n="nav_about">About Me</h2>
         <div class="quantum-line"></div>
@@ -234,7 +234,7 @@
       <h3 class="subsection-title">The Coordinates of My Journey</h3>
       <div class="cosmic-timeline">
         <div class="timeline-line"></div>
-        
+
         <div class="timeline-node">
           <div class="node-marker"></div>
           <div class="node-content">
@@ -265,7 +265,7 @@
 
       <h3 class="subsection-title">Beyond the Terminal Window</h3>
       <div class="bento-lifestyle-grid">
-        
+
         <div class="bento-box wide venture-box">
           <div class="bento-glow-overlay"></div>
           <div class="bento-inner">
@@ -295,9 +295,9 @@
     <section id="contact" class="section">
       <h2 data-i18n="nav_contact">Contact</h2>
       <p class="contact-subtitle">Let's connect and make this beautiful planet Earth a better place!</p>
-      
+
       <div class="contact-grid">
-        
+
         <a href="mailto:sadatmahmud334@gmail.com" class="contact-card" target="_blank" rel="noopener noreferrer">
           <div class="contact-icon email-glow">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -369,6 +369,11 @@
 
 <!-- === SADAT'S AI ASSISTANT CHAT WIDGET (FASTAPI + CONTACT POPUP) === -->
 <style>
+  #sadat-ai-widget,
+  #sadat-ai-widget * {
+    box-sizing: border-box;
+  }
+
   #sadat-ai-widget {
     position: fixed;
     bottom: 24px;
@@ -421,7 +426,7 @@
     width: 370px;
     max-width: calc(100vw - 32px);
     height: 520px;
-    max-height: calc(100vh - 120px);
+    max-height: calc(100dvh - 120px);
     background: linear-gradient(145deg, #0f172a 0%, #030712 100%);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 16px;
@@ -508,7 +513,7 @@
     width: 540px;
     max-width: calc(100vw - 48px);
     height: 700px;
-    max-height: calc(100vh - 120px);
+    max-height: calc(100dvh - 120px);
   }
 
   #ai-chat-messages {
@@ -593,6 +598,7 @@
 
   #ai-user-input {
     flex: 1;
+    min-width: 0;
     background: rgba(15, 23, 42, 0.9);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 8px;
@@ -632,6 +638,7 @@
     align-items: center;
     justify-content: center;
     padding: 18px;
+    overflow-y: auto;
     z-index: 20;
     animation: fadeInWindow 0.2s ease-out forwards;
   }
@@ -727,7 +734,7 @@
         <img src="Assets/Chat Folder/Karolin.jpg" alt="Karoline">
         <div class="ai-header-text">
           <h4>Karoline</h4>
-          <span>AI Representative · Online</span>
+          <span>Personal Press Secretary · Online</span>
         </div>
       </div>
       <div class="ai-header-controls">
@@ -738,13 +745,13 @@
 
     <div id="ai-chat-messages">
       <div class="ai-message bot">
-        Hi, I'm Karoline—Sadat's AI representative. He's probably off obsessing over a spotless dataset or tweaking this portfolio again. Say hi or ask me anything about his work!
+        Hi, I'm Karoline, Sadat's personal press secretary. He's probably off obsessing over a spotless dataset or tweaking this portfolio again. Say hi or ask me anything about his work!
       </div>
     </div>
 
     <div id="ai-chat-input-area">
       <input type="text" id="ai-user-input" placeholder="Ask anything about Sadat..." />
-      <button id="ai-send-btn">Send</button>
+      <button type="button" id="ai-send-btn">Send</button>
     </div>
 
     <!-- Optional Contact Popup (Triggers after first reply) -->
@@ -769,7 +776,7 @@
   </div>
 
   <!-- Floating Launcher Button -->
-  <button id="ai-launcher-btn" title="Chat with Karoline">
+  <button type="button" id="ai-launcher-btn" title="Chat with Karoline">
     <img src="Assets/Chat Folder/Karolin.jpg" alt="Chat Avatar">
   </button>
 </div>

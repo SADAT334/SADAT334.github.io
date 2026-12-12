@@ -6,26 +6,30 @@
 document.querySelectorAll(".nav-link").forEach((btn) => {
   btn.addEventListener("click", (e) => {
     const target = btn.getAttribute("data-target");
-    
-    // 💡 THE ESSENTIAL FIX: Only intercept the click if data-target exists!
+
+    // Only intercept the click if data-target exists
     if (target) {
-      e.preventDefault(); // Prevents any default jumping bugs
+      e.preventDefault();
       const el = document.querySelector(target);
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
-    // If target is null (Projects, Blog, Gallery), this block is skipped,
-    // allowing the browser to smoothly navigate to the respective pages.
   });
 });
 
-document.getElementById("home-btn").addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+const homeBtn = document.getElementById("home-btn");
+if (homeBtn) {
+  homeBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
 
 // Automatically keeps your footer year perfectly up to date
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearEl = document.getElementById("year");
+if (yearEl) {
+  yearEl.textContent = new Date().getFullYear();
+}
 
 
 // ============================================================================
@@ -36,19 +40,17 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const weatherStatusEl = document.getElementById("weather-status");
 
 async function getWeatherData(query = "Dortmund") {
-  // Your authenticated WeatherAPI system key access credential
   const myApiKey = "1894d40599bd47efb88115802260906";
   const url = `https://api.weatherapi.com/v1/forecast.json?key=${myApiKey}&q=${encodeURIComponent(query)}&days=1&aqi=no`;
-  
+
   try {
     const res = await fetch(url);
     if (!res.ok) throw new Error("Network response encountered operational fault");
     const data = await res.json();
-    
+
     const code = data.current.condition.code;
     let type = "clear";
-    
-    // Simplifies structural code nodes down into our semantic weather style buckets
+
     if ([1000].includes(code)) type = "clear";
     else if ([1003, 1006, 1009].includes(code)) type = "clouds";
     else if ([1030, 1135, 1147].includes(code)) type = "mist";
@@ -96,24 +98,24 @@ async function loadWeatherSystem(query) {
 
 
 // ============================================================================
-// SECTION 4: COSMIC CANVAS COLOUR ENGINE (DYNAMIC ROOT CSS VARIABLE VARIABLE SHIFTS)
+// SECTION 4: COSMIC CANVAS COLOUR ENGINE (DYNAMIC ROOT CSS VARIABLE SHIFTS)
 // ============================================================================
 // Smoothly updates variable palettes based on the weather conditions of the target city.
 
 function updateCosmicThemeColors(condition, isDay) {
   const root = document.documentElement;
-  
+
   const shifts = {
-    clear:        { nebula: "#134e4a", auroraTop: "#0d9488", auroraBottom: "#a855f7" }, // Teal to Vivid Violet
-    clouds:       { nebula: "#1e1b4b", auroraTop: "#4338ca", auroraBottom: "#6366f1" }, // Moody Indigo Velvet
-    rain:         { nebula: "#06201b", auroraTop: "#0f766e", auroraBottom: "#475569" }, // Dark Sage and Charcoal Storm
-    snow:         { nebula: "#0f172a", auroraTop: "#115e59", auroraBottom: "#cbd5e1" }, // Ice Glacier Mint Core
-    mist:         { nebula: "#020617", auroraTop: "#312e81", auroraBottom: "#1e1b4b" }, // Absolute Midnight Fog
-    thunderstorm: { nebula: "#172554", auroraTop: "#581c87", auroraBottom: "#b45309" }  // Volatile Dark Electric Amber
+    clear:        { nebula: "#134e4a", auroraTop: "#0d9488", auroraBottom: "#a855f7" },
+    clouds:       { nebula: "#1e1b4b", auroraTop: "#4338ca", auroraBottom: "#6366f1" },
+    rain:         { nebula: "#06201b", auroraTop: "#0f766e", auroraBottom: "#475569" },
+    snow:         { nebula: "#0f172a", auroraTop: "#115e59", auroraBottom: "#cbd5e1" },
+    mist:         { nebula: "#020617", auroraTop: "#312e81", auroraBottom: "#1e1b4b" },
+    thunderstorm: { nebula: "#172554", auroraTop: "#581c87", auroraBottom: "#b45309" }
   };
 
   const current = shifts[condition] || shifts.clear;
-  
+
   root.style.setProperty("--dynamic-nebula-glow", current.nebula);
   root.style.setProperty("--dynamic-aurora-top", current.auroraTop);
   root.style.setProperty("--dynamic-aurora-bottom", current.auroraBottom);
@@ -128,10 +130,12 @@ function updateCosmicThemeColors(condition, isDay) {
 function generateWeatherAtmosphereEffects(condition) {
   const fx = document.getElementById("weather-fx");
   if (!fx) return;
-  fx.innerHTML = ""; // Flushes old HTML loops out to keep memory clear
+  fx.innerHTML = "";
 
-  // 🌠 HIGH DENSITY SHOOTING STARS: Spawns constant aesthetic cascades across all weather states
-  const starCount = condition === "clear" ? 18 : 8;
+  const isCompact = window.innerWidth <= 600;
+  const baseStars = condition === "clear" ? 18 : 8;
+  const starCount = isCompact ? Math.max(4, Math.floor(baseStars / 2)) : baseStars;
+
   for (let i = 0; i < starCount; i++) {
     const star = document.createElement("div");
     star.className = "shooting-star";
@@ -142,9 +146,9 @@ function generateWeatherAtmosphereEffects(condition) {
     fx.appendChild(star);
   }
 
-  // Spawns custom secondary weather overlays depending on the current state
   if (condition === "rain") {
-    for (let i = 0; i < 45; i++) {
+    const dropCount = isCompact ? 22 : 45;
+    for (let i = 0; i < dropCount; i++) {
       const drop = document.createElement("div");
       drop.className = "cosmic-rain";
       drop.style.left = Math.random() * 100 + "vw";
@@ -157,7 +161,8 @@ function generateWeatherAtmosphereEffects(condition) {
     flash.className = "nebula-lightning";
     fx.appendChild(flash);
   } else if (condition === "snow") {
-    for (let i = 0; i < 30; i++) {
+    const flakeCount = isCompact ? 16 : 30;
+    for (let i = 0; i < flakeCount; i++) {
       const flake = document.createElement("div");
       flake.className = "cosmic-snow";
       flake.style.left = Math.random() * 100 + "vw";
@@ -180,18 +185,24 @@ function updateWeatherCardData(weather) {
   if (tempEl) tempEl.textContent = weather.temp + "°C";
   if (condEl) condEl.textContent = weather.description;
 
-  if (document.getElementById("wc-humidity")) document.getElementById("wc-humidity").textContent = weather.humidity;
-  if (document.getElementById("wc-wind")) document.getElementById("wc-wind").textContent = weather.wind;
-  if (document.getElementById("wc-feels")) document.getElementById("wc-feels").textContent = weather.feels;
-  
-  if (document.getElementById("wc-sunrise")) document.getElementById("wc-sunrise").textContent = weather.sunrise;
-  if (document.getElementById("wc-sunset")) document.getElementById("wc-sunset").textContent = weather.sunset;
+  const humidityEl = document.getElementById("wc-humidity");
+  const windEl = document.getElementById("wc-wind");
+  const feelsEl = document.getElementById("wc-feels");
+  const sunriseEl = document.getElementById("wc-sunrise");
+  const sunsetEl = document.getElementById("wc-sunset");
+
+  if (humidityEl) humidityEl.textContent = weather.humidity;
+  if (windEl) windEl.textContent = weather.wind;
+  if (feelsEl) feelsEl.textContent = weather.feels;
+  if (sunriseEl) sunriseEl.textContent = weather.sunrise;
+  if (sunsetEl) sunsetEl.textContent = weather.sunset;
 
   const fillEl = document.getElementById("wc-fill");
   const dotEl = document.getElementById("wc-dot");
   if (fillEl && dotEl) {
     fillEl.style.width = weather.isDay ? "65%" : "0%";
     dotEl.style.left = weather.isDay ? "65%" : "0%";
+    dotEl.style.transform = "translateX(-50%)";
   }
 
   const updEl = document.getElementById("wc-updated");
@@ -203,7 +214,9 @@ function updateWeatherCardData(weather) {
 function updateNarrativeMoodText(condition, description, isDay) {
   if (!weatherStatusEl) return;
   const metrics = {
-    clear: isDay ? "Sky transparent. Optimal parameters for strategic planning data mapping." : "Night cycle stabilized. Excellent window for deep architectural engineering loops.",
+    clear: isDay
+      ? "Sky transparent. Optimal parameters for strategic planning data mapping."
+      : "Night cycle stabilized. Excellent window for deep architectural engineering loops.",
     clouds: "Interstellar cloud density high. Excellent atmospheric conditions for analytics.",
     rain: "Precipitation lines tracking fluidly. Systems running smoothly.",
     snow: "Thermal drop registered. Crystal clear data execution pipeline active.",
@@ -227,7 +240,7 @@ if (locateBtn) {
       return;
     }
     locateBtn.textContent = "⏳ Syncing Vector...";
-    
+
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const queryStr = `${pos.coords.latitude},${pos.coords.longitude}`;
@@ -249,56 +262,56 @@ if (locateBtn) {
 // ============================================================================
 // Immediately launches everything once the website is loaded.
 
-// 🌌 CORE FIX: Generates baseline cosmic shooting stars instantly on startup
-generateWeatherAtmosphereEffects("clear"); 
+generateWeatherAtmosphereEffects("clear");
 
-// Inspects cache memory arrays or falls back to Dortmund
 const activeHorizon = localStorage.getItem("cosmic-location") || "Dortmund";
 loadWeatherSystem(activeHorizon);
 
-// FUNCTIONAL INTEGRATION: Launches Calendly popup
 const scheduleButton = document.getElementById("schedule-button");
 if (scheduleButton) {
   scheduleButton.addEventListener("click", function(e) {
     e.preventDefault();
-    // This simple structure is much more reliable
-    Calendly.initPopupWidget({
-      url: 'https://calendly.com/sadatmahmud334/30min'
-    });
+    if (typeof Calendly !== "undefined") {
+      Calendly.initPopupWidget({
+        url: "https://calendly.com/sadatmahmud334/30min"
+      });
+    }
   });
 }
+
 
 // ============================================================================
 // SECTION 9: BENTO GRID INTERACTIVE MOUSE TRACKING ENGINE
 // ============================================================================
 // Tracks custom cursor trajectories to map light distortion on glass matrices.
 
-document.querySelectorAll('.bento-box').forEach((box) => {
-  box.addEventListener('mousemove', (e) => {
+document.querySelectorAll(".bento-box").forEach((box) => {
+  box.addEventListener("mousemove", (e) => {
     const rect = box.getBoundingClientRect();
-    const x = e.clientX - rect.left; // Anchor coordinates inside card container boundary
+    const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    
-    // Updates local custom property states inside target node context
-    box.style.setProperty('--mouse-x', `${x}px`);
-    box.style.setProperty('--mouse-y', `${y}px`);
+
+    box.style.setProperty("--mouse-x", `${x}px`);
+    box.style.setProperty("--mouse-y", `${y}px`);
   });
 });
 
 function openProject(modalId) {
-    document.getElementById(modalId).style.display = "block";
+  const modal = document.getElementById(modalId);
+  if (modal) modal.style.display = "block";
 }
 
 function closeProject() {
-    document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+  document.querySelectorAll(".modal").forEach((m) => {
+    m.style.display = "none";
+  });
 }
 
-// Close modal if user clicks outside the modal content
-window.onclick = function(event) {
-    const modals = document.querySelectorAll('.modal');
-    modals.forEach(modal => {
-        if (event.target == modal) {
-            modal.style.display = "none";
-        }
-    });
-}
+window.addEventListener("click", function(event) {
+  const modals = document.querySelectorAll(".modal");
+  modals.forEach((modal) => {
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  });
+});
