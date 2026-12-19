@@ -1176,8 +1176,16 @@ h1 {
 /* ============================================================================
    SECTION 11: SPECIALIZATIONS GRID & CONSULTING PRICING POLISH
    ============================================================================ */
-#services {
-  grid-template-columns: repeat(2, 1fr);
+/* ============================================================================
+   SECTION 11: SPECIALIZATIONS GRID (3x2) & CONSULTING PRICING POLISH
+   ============================================================================ */
+.mission-vision#services {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card .bento-tag {
+  display: block;
+  margin-bottom: 0.5rem;
 }
 
 .pricing-grid {
@@ -1230,13 +1238,17 @@ h1 {
   margin-bottom: 0.4rem;
 }
 
-@media (max-width: 768px) {
-  #services {
-    grid-template-columns: 1fr;
+@media (max-width: 968px) {
+  .mission-vision#services {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 600px) {
+  .mission-vision#services {
+    grid-template-columns: 1fr;
+  }
+
   .pricing-grid {
     margin-top: 1.5rem;
   }
@@ -1293,5 +1305,110 @@ h1 {
   .profile-img-container {
     width: 190px;
     height: 190px;
+  }
+}
+
+/* ============================================================================
+   SECTION 13: ARTISTIC EDITORIAL QUOTE CALLOUT
+   ============================================================================ */
+.arena-quote-section {
+  max-width: 920px;
+  margin: 6rem auto 2rem auto;
+  padding: 0 2rem;
+}
+
+.arena-quote-card {
+  position: relative;
+  margin: 0;
+  padding: 3.25rem 3rem 2.75rem 3rem;
+  background: linear-gradient(145deg, rgba(8, 14, 22, 0.85) 0%, rgba(4, 9, 16, 0.72) 100%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 3px solid var(--accent-orange);
+  border-radius: var(--radius-prime);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.arena-quote-card::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -15%;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.arena-quote-mark {
+  position: absolute;
+  top: -0.25rem;
+  left: 1.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 6rem;
+  line-height: 1;
+  color: rgba(249, 115, 22, 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+
+.arena-quote-text {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 1.75rem 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  line-height: 1.85;
+  color: rgba(248, 250, 252, 0.92);
+  letter-spacing: 0.01em;
+}
+
+.arena-quote-author {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-emerald);
+}
+
+.author-line {
+  width: 34px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-orange), var(--accent-emerald));
+  flex-shrink: 0;
+}
+
+.author-meta {
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+@media (max-width: 600px) {
+  .arena-quote-section {
+    margin: 4rem auto 1.5rem auto;
+    padding: 0 1.25rem;
+  }
+
+  .arena-quote-card {
+    padding: 2.5rem 1.5rem 2rem 1.5rem;
+  }
+
+  .arena-quote-mark {
+    font-size: 4.5rem;
+    left: 1rem;
+  }
+
+  .arena-quote-author {
+    flex-wrap: wrap;
+    font-size: 0.78rem;
   }
 }
