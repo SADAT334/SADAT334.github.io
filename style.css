@@ -1172,3 +1172,126 @@ h1 {
     height: calc(100dvh - 104px) !important;
   }
 }
+
+/* ============================================================================
+   SECTION 11: SPECIALIZATIONS GRID & CONSULTING PRICING POLISH
+   ============================================================================ */
+#services {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.pricing-grid {
+  margin-top: 2rem;
+}
+
+.pricing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.pricing-header .bento-tag {
+  margin-bottom: 0;
+}
+
+.price-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  color: var(--accent-emerald);
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.price-pill.accent {
+  color: var(--accent-orange);
+  background: rgba(249, 115, 22, 0.14);
+  border-color: rgba(249, 115, 22, 0.45);
+}
+
+.service-list {
+  margin: 1rem 0 0 0;
+  padding-left: 1.15rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.service-list li {
+  margin-bottom: 0.35rem;
+}
+
+.consult-card .bento-tag {
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 768px) {
+  #services {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .pricing-grid {
+    margin-top: 1.5rem;
+  }
+}
+/* ============================================================================
+   SECTION 12: SMALL-SCREEN EDGE-CASE POLISH
+   ============================================================================ */
+@media (max-width: 600px) {
+  /* Let the header scroll away naturally so it doesn't crowd mobile screens */
+  .main-header {
+    position: relative;
+    justify-content: center;
+  }
+
+  /* Keep the chat widget anchored cleanly and evenly centered on narrow phones */
+  #sadat-ai-widget {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  #ai-launcher-btn {
+    bottom: auto !important;
+    right: auto !important;
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  #ai-chat-window {
+    bottom: 74px !important;
+    right: 0 !important;
+    width: calc(100vw - 32px) !important;
+    max-width: calc(100vw - 32px) !important;
+    height: min(500px, calc(100dvh - 104px)) !important;
+  }
+}
+
+@media (max-width: 380px) {
+  /* Give counter cards breathing room on very small screens (e.g., 320px–360px) */
+  .counter-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .counter-number {
+    font-size: 1.65rem;
+  }
+
+  .hero {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .profile-img-container {
+    width: 190px;
+    height: 190px;
+  }
+}

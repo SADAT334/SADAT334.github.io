@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary browser application title layout element -->
-  <title>Sadat Mahmud | Data & Insights Portfolio</title>
+  <title>Sadat Mahmud | Data Science, Supply Chain &amp; Agentic AI Consultant</title>
 
   <!-- Calendly Core Widget UI Layout Styling Matrix -->
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
@@ -50,6 +50,7 @@
 
     <nav class="main-nav" aria-label="Primary navigation">
       <button type="button" class="nav-link" id="home-btn" data-i18n="nav_home">Home</button>
+      <button type="button" class="nav-link" data-target="#services" data-i18n="nav_services">Expertise</button>
       <button type="button" class="nav-link" data-target="#about" data-i18n="nav_about">About</button>
       <a href="projects.html" class="nav-link" data-i18n="nav_projects">Projects &amp; Case Studies</a>
       <a href="blog.html" class="nav-link" data-i18n="nav_blog">Blog Posts</a>
@@ -70,9 +71,9 @@
       <div class="hero-content">
 
         <div class="hero-text">
-          <h1 data-i18n="hero_heading">Data, stories, and meaningful decisions.</h1>
+          <h1 data-i18n="hero_heading">Data pipelines, applied ML, and agentic AI—built for real operations.</h1>
           <p class="hero-subtitle" data-i18n="hero_subtitle">
-            I turn complex data into clear narratives that help people and businesses act with confidence.
+            I help teams untangle messy data, solve logistics and supply chain bottlenecks, automate marketing and revenue analytics, and deploy agentic AI workflows that save hours every week. Start with a <strong>free 30-minute discovery call</strong>—no commitment required.
           </p>
         </div>
 
@@ -82,7 +83,7 @@
           </div>
           <div class="profile-caption">
             <h2>Sadat Mahmud</h2>
-            <p data-i18n="hero_role">Data Analyst · Storyteller · Problem Solver</p>
+            <p data-i18n="hero_role">Data Science · Supply Chain Analytics · Agentic AI</p>
           </div>
         </div>
 
@@ -90,25 +91,76 @@
 
 
       <!-- ============================================================================ -->
-      <!-- SECTION E: MISSION & VISION BLOCK CONTAINERS                                 -->
+      <!-- SECTION E: SPECIALIZATIONS & CONSULTING MODELS                               -->
       <!-- ============================================================================ -->
-      <div class="mission-vision">
+      <div class="mission-vision" id="services">
 
         <div class="card">
-          <h3 data-i18n="mission_title">Mission</h3>
+          <span class="bento-tag text-emerald">CORE SPECIALIZATION</span>
+          <h3 data-i18n="mission_title">Supply Chain, Logistics &amp; Warehouse Analytics</h3>
           <p class="card-text" data-i18n="mission_text">
-            I don't just analyze data, I uncover the stories your business didn't know it was telling.
-            Every number has a narrative, and every insight begins with a hidden story worth revealing.
+            Operational bottlenecks hide in disconnected reports. I build KPI pipelines, SLA risk monitoring models, and forecasting systems that help distribution and warehouse teams spot delays early, balance workloads, and keep service levels on track.
           </p>
         </div>
 
         <div class="card">
-          <h3 data-i18n="vision_title">Vision</h3>
+          <span class="bento-tag text-orange">AUTOMATION &amp; INTELLIGENCE</span>
+          <h3 data-i18n="vision_title">Agentic AI &amp; ML Automation</h3>
           <p class="card-text" data-i18n="vision_text">
-            A future where data is not only collected but deeply understood and applied ethically
-            driving human-centered innovation and empowering businesses and society to make informed,
-            impactful decisions.
+            From human-in-the-loop AI agents and workflow automation (n8n, FastAPI, LLM orchestration) to end-to-end machine learning pipelines, I turn repetitive manual analysis into dependable systems your team can actually run and trust.
           </p>
+        </div>
+
+        <div class="card">
+          <span class="bento-tag text-blue">COMMERCIAL DATA SCIENCE</span>
+          <h3>Marketing, Pricing &amp; Revenue Analytics</h3>
+          <p class="card-text">
+            Data science goes beyond operations. I build predictive pricing models, CRM workflow automations, campaign performance tracking, and customer analytics that connect raw data directly to revenue growth and smarter budget decisions.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="bento-tag text-emerald">DATA ENGINEERING FOUNDATIONS</span>
+          <h3>Messy Data &amp; Automated Pipelines</h3>
+          <p class="card-text">
+            Before any model or dashboard works, the data has to be trustworthy. I clean inconsistent spreadsheets, consolidate fragmented sources into structured SQL/Python pipelines, and automate recurring reporting so decisions rely on live numbers.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="mission-vision pricing-grid">
+
+        <div class="card pricing-card">
+          <div class="pricing-header">
+            <span class="bento-tag text-emerald">FLEXIBLE ADVISORY</span>
+            <span class="price-pill">€50 / hr</span>
+          </div>
+          <h3>Hourly Consulting &amp; Diagnostics</h3>
+          <p class="card-text">
+            Best for troubleshooting messy datasets, auditing KPI pipelines, optimizing existing SQL/Python/Power BI setups, or scoping ML and agentic AI ideas—billed strictly for the hours you use.
+          </p>
+          <ul class="service-list">
+            <li>Data quality audits &amp; root-cause analysis</li>
+            <li>Warehouse, logistics &amp; marketing KPI diagnostics</li>
+            <li>1-on-1 architecture &amp; AI workflow advisory</li>
+          </ul>
+        </div>
+
+        <div class="card pricing-card">
+          <div class="pricing-header">
+            <span class="bento-tag text-orange">END-TO-END DELIVERY</span>
+            <span class="price-pill accent">Custom Package</span>
+          </div>
+          <h3>Fixed-Scope Project Builds</h3>
+          <p class="card-text">
+            Prefer predictable budgeting for a full build? We agree on scope, milestones, and a single fixed fee upfront—delivering a tested, documented system with no surprise billing.
+          </p>
+          <ul class="service-list">
+            <li>Automated data pipelines, ETL &amp; BI dashboards</li>
+            <li>SLA risk, forecasting &amp; predictive pricing models</li>
+            <li>Agentic AI workflows, FastAPI backends &amp; web tools</li>
+          </ul>
         </div>
 
       </div>
@@ -172,10 +224,13 @@
           <div class="wc-updated" id="wc-updated">Refreshing cosmic metrics...</div>
         </div>
 
-        <div class="toolkit-item">
-          <h3 data-i18n="schedule_title">Book a Consultation Slot</h3>
-          <p class="card-text" data-i18n="schedule_text">Coordinate an analytical mapping session directly through Calendly.</p>
-          <button type="button" id="schedule-button" data-i18n="schedule_btn">Initialize Portal</button>
+        <div class="toolkit-item consult-card">
+          <span class="bento-tag text-emerald">FREE INITIAL CONSULTATION</span>
+          <h3 data-i18n="schedule_title">Book a Free 30-Min Discovery Call</h3>
+          <p class="card-text" data-i18n="schedule_text">
+            Bring your messiest spreadsheet, operational bottleneck, or AI automation idea. We will map out the right approach—whether a quick €50/hr session or a scoped project package. Completely free, zero obligation.
+          </p>
+          <button type="button" id="schedule-button" data-i18n="schedule_btn">Book Free Discovery Call</button>
         </div>
 
       </div>
@@ -203,84 +258,94 @@
 
       <div class="about-hero-split">
         <div class="philosophy-manifesto">
-          <span class="manifesto-tag">CORE PHILOSOPHY</span>
-          <h3 class="manifesto-heading">Bridging the gap between raw data systems and human empathy.</h3>
+          <span class="manifesto-tag">EXPERIENCE &amp; CREDIBILITY</span>
+          <h3 class="manifesto-heading">Engineering rigor meets real-world commercial &amp; operational analytics.</h3>
           <p class="manifesto-body">
-            From an early age, I’ve been passionate about making a positive difference, not just with technology, but with purpose. My journey has taken me from social activism and tree-planting to building AI-powered architectures. I believe in using data and innovation to create solutions that are sustainable, ethical, and empowering.
+            My work sits at the intersection of <strong>data pipelines</strong>, <strong>applied data science</strong>, and <strong>agentic AI automation</strong>. With hands-on experience spanning automated European distribution operations and revenue-focused business analytics, I build systems with Python, SQL, Power BI, FastAPI, n8n, and modern ML/NLP frameworks—focused on turning noisy data into clear, repeatable execution across logistics, marketing, and operations.
           </p>
           <div class="impact-badges">
-            <span class="badge"><i class="icon">🌱</i> Eco-Sustainability</span>
-            <span class="badge"><i class="icon">⚖️</i> Ethical AI</span>
-            <span class="badge"><i class="icon">🌍</i> Global Mindset</span>
+            <span class="badge"><i class="icon">🚚</i> Supply Chain &amp; Logistics</span>
+            <span class="badge"><i class="icon">🤖</i> Agentic AI &amp; Automation</span>
+            <span class="badge"><i class="icon">⚙️</i> Data Pipelines &amp; ML</span>
+            <span class="badge"><i class="icon">📈</i> Marketing &amp; Pricing</span>
           </div>
         </div>
 
         <div class="telemetry-counter-box">
           <div class="counter-card">
-            <span class="counter-number" data-target="4">4+</span>
-            <span class="counter-label">Global Cities Lived</span>
+            <span class="counter-number" data-target="10">+10%</span>
+            <span class="counter-label">Regional Revenue Lift (Pricing Models)</span>
           </div>
           <div class="counter-card">
-            <span class="counter-number" data-target="2">2+</span>
-            <span class="counter-label">Academic Degrees</span>
+            <span class="counter-number" data-target="50">€50/hr</span>
+            <span class="counter-label">Transparent Base Consulting Rate</span>
           </div>
           <div class="counter-card">
-            <span class="counter-number" data-target="100">100%</span>
-            <span class="counter-label">Purpose-Driven Analytics</span>
+            <span class="counter-number" data-target="0">€0</span>
+            <span class="counter-label">Initial 30-Min Discovery Call</span>
           </div>
         </div>
       </div>
 
-      <h3 class="subsection-title">The Coordinates of My Journey</h3>
+      <h3 class="subsection-title">Selected Domain Experience</h3>
       <div class="cosmic-timeline">
         <div class="timeline-line"></div>
 
         <div class="timeline-node">
           <div class="node-marker"></div>
           <div class="node-content">
-            <span class="node-meta">ORIGINS</span>
-            <h4>Dhaka &amp; Gazipur, Bangladesh</h4>
-            <p>Born in the vibrant capital, but rooted in Gazipur's natural greenery. This dual environment instilled in me a deep commitment to environmental preservation, community service, and democratic resilience. Co-founding the <em>Planet Army</em> tree-planting organization.</p>
+            <span class="node-meta">EUROPEAN SUPPLY CHAIN &amp; WAREHOUSE OPERATIONS</span>
+            <h4>Distribution KPI Pipelines, Forecasting &amp; SLA Risk</h4>
+            <p>Worked inside high-volume automated distribution center operations in Germany—building and maintaining reporting pipelines, tracking daily logistics KPIs, and updating operational forecasts to help teams catch bottlenecks early and act on trustworthy numbers.</p>
           </div>
         </div>
 
         <div class="timeline-node">
           <div class="node-marker"></div>
           <div class="node-content">
-            <span class="node-meta">HORIZONS</span>
-            <h4>TU Dortmund University, Germany</h4>
-            <p>Relocated to Europe to pursue an M.Sc. in Data Science. Immersed myself in machine learning, AI, big data systems, and NLP, translating core community values into high-impact digital logic and technical assets.</p>
+            <span class="node-meta">MARKETING, PRICING &amp; BUSINESS ANALYTICS</span>
+            <h4>Infolink Limited — CRM Automation &amp; Predictive Pricing</h4>
+            <p>Automated cross-departmental CRM workflows and developed predictive pricing models that contributed to a 10% regional revenue increase—replacing slow manual spreadsheets with scalable analytical processes.</p>
           </div>
         </div>
 
         <div class="timeline-node">
           <div class="node-marker"></div>
           <div class="node-content">
-            <span class="node-meta">COLLABORATION</span>
-            <h4>University of Naples Federico II, Italy</h4>
-            <p>Expanded into the Erasmus+ Blended Intensive Program. Collaborated within cross-functional European engineering squads to architect real-world data pipelines under multi-cultural parameters.</p>
+            <span class="node-meta">ADVANCED MODELING &amp; APPLIED SYSTEMS · GERMANY &amp; ITALY</span>
+            <h4>TU Dortmund &amp; University of Naples Federico II</h4>
+            <p>Combined advanced statistical learning, machine learning, and NLP (M.Sc. Data Science) with an Erasmus+ Blended Intensive Program—architecting real-world data pipelines in international teams alongside an Electrical &amp; Electronic Engineering foundation.</p>
           </div>
         </div>
       </div>
 
-      <h3 class="subsection-title">Beyond the Terminal Window</h3>
+      <h3 class="subsection-title">Applied Builds &amp; Beyond the Terminal</h3>
       <div class="bento-lifestyle-grid">
 
         <div class="bento-box wide venture-box">
           <div class="bento-glow-overlay"></div>
           <div class="bento-inner">
-            <span class="bento-tag text-orange">ONGOING VENTURE</span>
-            <h4>AI-Powered Sustainable Travel Startup</h4>
-            <p>Building a personalized travel itinerary planner that completely removes stress from trip layout coordination. By integrating smart predictive modeling, the engine optimizes custom regional experiences while prioritizing carbon emission-free routes and supporting native local commerce.</p>
+            <span class="bento-tag text-orange">PRODUCTION PROTOTYPES &amp; AGENTIC AI</span>
+            <h4>SLA Risk Monitoring, FactLens &amp; Human-in-the-Loop Workflows</h4>
+            <p>From an interactive <strong>Supply Chain SLA Risk dashboard</strong> (0.785 ROC-AUC logistic regression model for spotting delivery risk) and <strong>FactLens</strong> (FastAPI + React NLP credibility engine using VADER, DistilBERT, and TF-IDF deduplication) to <strong>agentic AI automation workflows</strong> designed for customer service and internal operations, I turn data science concepts into working tools teams can use right away.</p>
           </div>
         </div>
 
         <div class="bento-box culinary-box">
           <div class="bento-glow-overlay"></div>
           <div class="bento-inner">
-            <span class="bento-tag text-emerald">CULINARY LAB</span>
-            <h4>Global Cuisines</h4>
-            <p>Cooking is my creative outlet. I experiment daily with Continental, classic Italian, and traditional German dishes, treating the kitchen like an experimental lab.</p>
+            <span class="bento-tag text-emerald">SUSTAINABILITY &amp; PURPOSE</span>
+            <h4>Co-Founder, Planet Army</h4>
+            <p>Co-founded a community-driven tree-planting and sustainability initiative rooted in Dhaka &amp; Gazipur—bringing the same long-term, ethical mindset to sustainable data and technology ventures.</p>
+          </div>
+        </div>
+
+        <div class="bento-box intelligence-box">
+          <div class="bento-glow-overlay"></div>
+          <div class="bento-inner">
+            <span class="bento-tag text-blue">OFF THE CLOCK</span>
+            <h4>Global Cuisines &amp; Design</h4>
+            <p>Outside of pipelines, agents, and models, I experiment with Continental, Italian, and German cooking, explore visual storytelling, and build clean, responsive web experiences for local founders and creatives.</p>
           </div>
         </div>
 
@@ -294,7 +359,7 @@
     <!-- ============================================================================ -->
     <section id="contact" class="section">
       <h2 data-i18n="nav_contact">Contact</h2>
-      <p class="contact-subtitle">Let's connect and make this beautiful planet Earth a better place!</p>
+      <p class="contact-subtitle">Need to fix a warehouse or supply chain bottleneck, automate a pipeline, build an agentic AI workflow, or turn marketing data into clear ROI? Reach out directly or book your free 30-minute discovery call above.</p>
 
       <div class="contact-grid">
 
@@ -745,7 +810,7 @@
 
     <div id="ai-chat-messages">
       <div class="ai-message bot">
-        Hi, I'm Karoline, Sadat's personal press secretary. He's probably off obsessing over a spotless dataset or tweaking this portfolio again. Say hi or ask me anything about his work!
+        Hi, I'm Karoline, Sadat's personal press secretary. He's probably busy building a data pipeline, tuning an ML model, or wiring up an agentic AI workflow. Ask me about his expertise, rates, or projects!
       </div>
     </div>
 
