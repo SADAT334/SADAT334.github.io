@@ -1,451 +1,408 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Basic character encoding (supports standard emojis and language configurations) -->
   <meta charset="UTF-8" />
-
-  <!-- Critical metadata layout scale configuration for perfect responsive mobile renders -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sadat Mahmud | Data Science, Supply Chain &amp; Agentic AI</title>
 
-  <!-- Primary browser application title layout element -->
-  <title>Sadat Mahmud | Data Science, Supply Chain &amp; Agentic AI Consultant</title>
-
-  <!-- Calendly Core Widget UI Layout Styling Matrix -->
+  <!-- Calendly Core Widget Styling -->
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 
-  <!-- Links our updated custom glassmorphic layout stylesheet -->
+  <!-- Clean White + TU-Green Sidebar Stylesheet -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- ============================================================================ -->
-  <!-- SECTION A: THE CINEMATIC INTERSTELLAR CANVAS W/ AURORA & FIXED BLACK HOLE   -->
-  <!-- ============================================================================ -->
-  <div id="cosmic-bg" aria-hidden="true">
-    <div class="aurora-borealis-ribbon"></div>
-    <div class="interstellar-nebula-cluster"></div>
-    <div class="ambient-starfield"></div>
-
-    <div class="distant-black-hole">
-      <div class="bh-singularity"></div>
-      <div class="bh-accretion-disk"></div>
-    </div>
+  <!-- Mobile Top Header (Shown only on tablets & phones) -->
+  <div class="mobile-topbar">
+    <a href="#home" class="mobile-brand">
+      <img src="Assets/foto.jpg" alt="Sadat Mahmud" class="mobile-avatar" />
+      <span>Sadat Mahmud</span>
+    </a>
+    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
   </div>
 
+  <!-- Fixed Left Sidebar (Layout inspired by reference[cite: 7]) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-profile">
+      <div class="sidebar-avatar-wrap">
+        <img src="Assets/foto.jpg" alt="Profile picture of Sadat Mahmud" class="sidebar-avatar" />
+      </div>
+      <h2 class="sidebar-name">Sadat Mahmud</h2>
+      <p class="sidebar-role">Data Science · Supply Chain · Agentic AI</p>
 
-  <!-- ============================================================================ -->
-  <!-- SECTION B: WEATHER METEOROLOGICAL PARTICLE SYSTEM CONTAINER                  -->
-  <!-- ============================================================================ -->
-  <div id="weather-fx" aria-hidden="true"></div>
-
-
-  <!-- ============================================================================ -->
-  <!-- SECTION C: STICKY BRAND NAVIGATION INTERFACE HEADER                         -->
-  <!-- ============================================================================ -->
-  <header class="main-header">
-    <div class="logo">
-      <span class="logo-mark">S</span>
-      <span class="logo-text">Sadat Mahmud</span>
+      <div class="sidebar-socials" aria-label="Social links">
+        <a href="mailto:sadatmahmud334@gmail.com" title="Email" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sadatmahmud" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="https://github.com/SADAT334" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+      </div>
     </div>
 
-    <nav class="main-nav" aria-label="Primary navigation">
-      <button type="button" class="nav-link" id="home-btn" data-i18n="nav_home">Home</button>
-      <button type="button" class="nav-link" data-target="#services" data-i18n="nav_services">Expertise</button>
-      <button type="button" class="nav-link" data-target="#about" data-i18n="nav_about">About</button>
-      <a href="projects.html" class="nav-link" data-i18n="nav_projects">Projects &amp; Case Studies</a>
-      <a href="blog.html" class="nav-link" data-i18n="nav_blog">Blog Posts</a>
-      <a href="gallery.html" class="nav-link" data-i18n="nav_gallery">Photo Gallery</a>
-      <a href="factlens/" class="nav-link factlens-nav-btn">FactLens</a>
+    <nav class="sidebar-nav" aria-label="Primary navigation">
+      <div class="nav-group-label">On This Page</div>
+      <button type="button" class="nav-link active" id="home-btn" data-i18n="nav_home">Home</button>
+      <button type="button" class="nav-link" data-target="#services" data-i18n="nav_services">Expertise &amp; Rates</button>
+      <button type="button" class="nav-link" data-target="#about" data-i18n="nav_about">About &amp; Experience</button>
       <button type="button" class="nav-link" data-target="#contact" data-i18n="nav_contact">Contact</button>
+
+      <div class="nav-group-label">Other Pages</div>
+      <a href="projects.html" class="nav-link" data-i18n="nav_projects">Projects &amp; Case Studies ↗</a>
+      <a href="blog.html" class="nav-link" data-i18n="nav_blog">Blog Posts ↗</a>
+      <a href="gallery.html" class="nav-link" data-i18n="nav_gallery">Photo Gallery ↗</a>
+      <a href="factlens/" class="nav-link factlens-nav-btn">FactLens App ↗</a>
     </nav>
 
-    <div id="google_translate_element"></div>
-  </header>
+    <div class="sidebar-translate">
+      <div id="google_translate_element"></div>
+    </div>
+  </aside>
 
+  <!-- Main Content Area (Right side on desktop) -->
+  <main class="main-content">
 
-  <!-- ============================================================================ -->
-  <!-- SECTION D: HERO PANEL INTRODUCTION                                         -->
-  <!-- ============================================================================ -->
-  <main>
+    <!-- HERO SECTION -->
     <section class="hero" id="home">
-      <div class="hero-content">
-
+      <div class="hero-accent-bar"></div>
+      <div class="hero-grid">
         <div class="hero-text">
-          <h1 data-i18n="hero_heading">Data pipelines, applied ML, and agentic AI built for real operations.</h1>
+          <span class="section-eyebrow">Dortmund, Germany · Available Remote &amp; DACH / EU</span>
+          <h1 data-i18n="hero_heading">Data pipelines, applied ML, and agentic AI—built for real operations.</h1>
           <p class="hero-subtitle" data-i18n="hero_subtitle">
-            I help teams untangle messy data, solve logistics and supply chain bottlenecks, automate marketing and revenue analytics, and deploy agentic AI workflows that save hours every week. Start with a <strong>free 30-minute discovery call</strong>,no commitment required.
+            I help teams untangle messy data, solve logistics and supply chain bottlenecks, automate marketing and revenue analytics, and deploy agentic AI workflows that save hours every week. Start with a <strong>free 30-minute discovery call</strong>—no commitment required.
           </p>
-        </div>
 
-        <div class="hero-profile">
-          <div class="profile-img-container">
-            <img src="Assets/foto.jpg" alt="Profile picture of Sadat Mahmud" class="profile-img" />
-          </div>
-          <div class="profile-caption">
-            <h2>Sadat Mahmud</h2>
-            <p data-i18n="hero_role">Data Science · Supply Chain Analytics · Agentic AI</p>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- ============================================================================ -->
-      <!-- SECTION E: SPECIALIZATIONS & CONSULTING MODELS                               -->
-      <!-- ============================================================================ -->
-      <div class="mission-vision" id="services">
-
-        <div class="card">
-          <span class="bento-tag text-emerald">CORE SPECIALIZATION</span>
-          <h3 data-i18n="mission_title">Supply Chain, Logistics &amp; Warehouse Analytics</h3>
-          <p class="card-text" data-i18n="mission_text">
-            Operational bottlenecks hide in disconnected reports. I build KPI pipelines, SLA risk monitoring models, and forecasting systems that help distribution and warehouse teams spot delays early, balance workloads, and keep service levels on track.
-          </p>
-        </div>
-
-        <div class="card">
-          <span class="bento-tag text-orange">AUTOMATION &amp; INTELLIGENCE</span>
-          <h3 data-i18n="vision_title">Agentic AI &amp; ML Automation</h3>
-          <p class="card-text" data-i18n="vision_text">
-            From human-in-the-loop AI agents and workflow automation (n8n, FastAPI, LLM orchestration) to end-to-end machine learning pipelines, I turn repetitive manual analysis into dependable systems your team can actually run and trust.
-          </p>
-        </div>
-
-        <div class="card">
-          <span class="bento-tag text-blue">COMMERCIAL DATA SCIENCE</span>
-          <h3>Marketing, Pricing &amp; Revenue Analytics</h3>
-          <p class="card-text">
-            Data science goes beyond operations. I build predictive pricing models, CRM workflow automations, campaign performance tracking, and customer analytics that connect raw data directly to revenue growth and smarter budget decisions.
-          </p>
-        </div>
-
-        <div class="card">
-          <span class="bento-tag text-emerald">DATA ENGINEERING FOUNDATIONS</span>
-          <h3>Messy Data &amp; Automated Pipelines</h3>
-          <p class="card-text">
-            Before any model or dashboard works, the data has to be trustworthy. I clean inconsistent spreadsheets, consolidate fragmented sources into structured SQL/Python pipelines, and automate recurring reporting so decisions rely on live numbers.
-          </p>
-        </div>
-        <div class="card">
-          <span class="bento-tag text-orange">BI &amp; PRODUCTIZED ANALYTICS</span>
-          <h3>Interactive Dashboards &amp; Decision Apps</h3>
-          <p class="card-text">
-            Static slides age fast. I turn models and SQL pipelines into live Power BI dashboards, Streamlit tools, and lightweight web apps so non-technical teams can explore scenarios, filter KPIs, and act on data without writing a single line of code.
-          </p>
-        </div>
-
-        <div class="card">
-          <span class="bento-tag text-blue">UNSTRUCTURED DATA &amp; NLP</span>
-          <h3>Text Intelligence &amp; Applied NLP</h3>
-          <p class="card-text">
-            Not all business data sits in neat tables. I build NLP pipelines for sentiment tracking, deduplication, classification, and signal extraction from reviews, tickets, and news feeds using modern transformer models and practical evaluation metrics.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="mission-vision pricing-grid">
-
-        <div class="card pricing-card">
-          <div class="pricing-header">
-            <span class="bento-tag text-emerald">FLEXIBLE ADVISORY</span>
-            <span class="price-pill">€50 / hr</span>
-          </div>
-          <h3>Hourly Consulting &amp; Diagnostics</h3>
-          <p class="card-text">
-            Best for troubleshooting messy datasets, auditing KPI pipelines, optimizing existing SQL/Python/Power BI setups, or scoping ML and agentic AI ideas, billed strictly for the hours you use.
-          </p>
-          <ul class="service-list">
-            <li>Data quality audits &amp; root-cause analysis</li>
-            <li>Warehouse, logistics &amp; marketing KPI diagnostics</li>
-            <li>1-on-1 architecture &amp; AI workflow advisory</li>
-          </ul>
-        </div>
-
-        <div class="card pricing-card">
-          <div class="pricing-header">
-            <span class="bento-tag text-orange">END-TO-END DELIVERY</span>
-            <span class="price-pill accent">Custom Package</span>
-          </div>
-          <h3>Fixed-Scope Project Builds</h3>
-          <p class="card-text">
-            Prefer predictable budgeting for a full build? We agree on scope, milestones, and a single fixed fee upfront—delivering a tested, documented system with no surprise billing.
-          </p>
-          <ul class="service-list">
-            <li>Automated data pipelines, ETL &amp; BI dashboards</li>
-            <li>SLA risk, forecasting &amp; predictive pricing models</li>
-            <li>Agentic AI workflows, FastAPI backends &amp; web tools</li>
-          </ul>
-        </div>
-
-      </div>
-
-
-      <!-- ============================================================================ -->
-      <!-- SECTION F: DATA INTERFACE TOOLKIT                                           -->
-      <!-- ============================================================================ -->
-      <div class="toolkit">
-
-        <div class="toolkit-item weather-card" id="weather-card">
-
-          <div class="wc-top">
-            <div>
-              <div class="wc-city-row">
-                <span class="wc-city" id="wc-city">📍 Dortmund, DE</span>
-                <button type="button" class="wc-locate-btn" id="wc-locate-btn" title="Use my location">⊙ Use my location</button>
-              </div>
-              <div class="wc-condition" id="wc-condition">Connecting telemetry...</div>
-            </div>
-            <div class="wc-temp" id="wc-temp">--°C</div>
+          <div class="hero-actions">
+            <button type="button" id="hero-book-btn" class="btn-primary">Book Free 30-Min Call</button>
+            <button type="button" class="btn-secondary nav-jump" data-target="#services">View Services &amp; Rates</button>
           </div>
 
-          <div class="wc-mood">
-            <div class="wc-mood-label" data-i18n="weather_mood_label">Today's Work Environment</div>
-            <div class="wc-mood-text" id="weather-status">Aligning celestial coordinates...</div>
+          <div class="resume-buttons">
+            <a href="Assets/Resume_Sadat_Mahmud_EN.pdf" class="text-link" download data-i18n="resume_en">↓ Download Resume (EN PDF)</a>
+            <a href="Assets/Lebenslauf_Sadat_Mahmud-4.pdf" class="text-link" download data-i18n="resume_de">↓ Lebenslauf (DE PDF)</a>
           </div>
-
-          <div class="wc-stats">
-            <div class="wc-stat">
-              <div class="wc-stat-label">Humidity</div>
-              <div class="wc-stat-value"><span id="wc-humidity">--</span>%</div>
-            </div>
-            <div class="wc-stat">
-              <div class="wc-stat-label">Wind Velocity</div>
-              <div class="wc-stat-value"><span id="wc-wind">--</span> km/h</div>
-            </div>
-            <div class="wc-stat">
-              <div class="wc-stat-label">Feels Like</div>
-              <div class="wc-stat-value"><span id="wc-feels">--</span>°C</div>
-            </div>
-          </div>
-
-          <div class="wc-sun">
-            <div class="wc-sun-item">
-              <div class="wc-sun-label">🌅 Sunrise</div>
-              <div class="wc-sun-val" id="wc-sunrise">--:--</div>
-            </div>
-            <div class="wc-progress-wrap">
-              <div class="wc-track">
-                <div class="wc-fill" id="wc-fill"></div>
-                <div class="wc-dot" id="wc-dot"></div>
-              </div>
-            </div>
-            <div class="wc-sun-item wc-sun-end">
-              <div class="wc-sun-label">🌇 Sunset</div>
-              <div class="wc-sun-val" id="wc-sunset">--:--</div>
-            </div>
-          </div>
-
-          <div class="wc-updated" id="wc-updated">Refreshing cosmic metrics...</div>
         </div>
 
-        <div class="toolkit-item consult-card">
-          <span class="bento-tag text-emerald">FREE INITIAL CONSULTATION</span>
-          <h3 data-i18n="schedule_title">Book a Free 30-Min Discovery Call</h3>
-          <p class="card-text" data-i18n="schedule_text">
-            Bring your messiest spreadsheet, operational bottleneck, or AI automation idea. We will map out the right approach, whether a quick €50/hr session or a scoped project package. Completely free, zero obligation.
-          </p>
-          <button type="button" id="schedule-button" data-i18n="schedule_btn">Book Free Discovery Call</button>
+        <!-- Swap Assets/foto.jpg for a horizontal/studio photo later if you like -->
+        <div class="hero-photo-card">
+          <img src="Assets/foto.jpg" alt="Sadat Mahmud portrait" class="hero-photo" />
+          <div class="hero-photo-caption">
+            <strong>Sadat Mahmud</strong>
+            <span>Independent Data &amp; AI Consultant</span>
+          </div>
         </div>
-
-      </div>
-
-
-      <!-- ============================================================================ -->
-      <!-- SECTION G: PROFILE DOWNLOAD PATHWAYS                                         -->
-      <!-- ============================================================================ -->
-      <div class="resume-buttons">
-        <a href="Assets/Resume_Sadat_Mahmud_EN.pdf" class="btn" download data-i18n="resume_en">Download Resume</a>
-        <a href="Assets/Lebenslauf_Sadat_Mahmud-4.pdf" class="btn outline" download data-i18n="resume_de">Lebenslauf Herunterladen</a>
       </div>
     </section>
-    <!-- ============================================================================ -->
-<!-- SECTION: EDITORIAL QUOTE CALLOUT                                             -->
-<!-- ============================================================================ -->
-<section class="arena-quote-section" aria-label="Guiding quote">
-  <blockquote class="arena-quote-card">
-    <span class="arena-quote-mark" aria-hidden="true">“</span>
-    <p class="arena-quote-text">
-      It is not the critic who counts; not the man who points out how the strong man stumbles, or where the doer of deeds could have done them better. The credit belongs to the man who is actually in the arena, whose face is marred by dust and sweat and blood; who strives valiantly; who errs, and comes short again and again, because there is no effort without error and shortcoming… so that his place shall never be with those cold and timid souls who neither know victory nor defeat.
-    </p>
-    <footer class="arena-quote-author">
-      <span class="author-line"></span>
-      <span>Theodore Roosevelt <span class="author-meta">· Citizenship in a Republic, 1910</span></span>
-    </footer>
-  </blockquote>
-</section>
 
+    <!-- SERVICES & PRICING SECTION -->
+    <section class="page-section band-light" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Capabilities</span>
+          <h2>What I Help Teams Build &amp; Fix</h2>
+          <p class="section-desc">Practical analytics, clean engineering, and automation across operations and commercial teams.</p>
+        </div>
 
-    <!-- ============================================================================ -->
-    <!-- SECTION H: ARTISTIC BIOGRAPHICAL BENTO MATRIX (ABOUT ME)                     -->
-    <!-- ============================================================================ -->
-    <section id="about" class="section cosmic-about">
+        <div class="services-grid">
+          <div class="card">
+            <span class="card-kicker">Core Specialization</span>
+            <h3>Supply Chain, Logistics &amp; Warehouse Analytics</h3>
+            <p>Operational bottlenecks hide in disconnected reports. I build KPI pipelines, SLA risk monitoring models, and forecasting systems that help distribution and warehouse teams spot delays early and keep service levels on track.</p>
+          </div>
 
-      <div class="about-header-group">
-        <h2 class="glitch-title" data-i18n="nav_about">About Me</h2>
-        <div class="quantum-line"></div>
+          <div class="card">
+            <span class="card-kicker">Automation &amp; Intelligence</span>
+            <h3>Agentic AI &amp; ML Automation</h3>
+            <p>From human-in-the-loop AI agents and workflow automation (n8n, FastAPI, LLM orchestration) to end-to-end machine learning pipelines, I turn repetitive manual analysis into dependable systems your team can run and trust.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-kicker">Commercial Data Science</span>
+            <h3>Marketing, Pricing &amp; Revenue Analytics</h3>
+            <p>Data science goes beyond operations. I build predictive pricing models, CRM workflow automations, campaign performance tracking, and customer analytics that connect raw data directly to revenue growth.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-kicker">Data Engineering</span>
+            <h3>Messy Data &amp; Automated Pipelines</h3>
+            <p>Before any model or dashboard works, the data has to be trustworthy. I clean inconsistent spreadsheets, consolidate fragmented sources into structured SQL/Python pipelines, and automate recurring reporting.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-kicker">BI &amp; Decision Apps</span>
+            <h3>Interactive Dashboards &amp; Decision Apps</h3>
+            <p>Static slides age fast. I turn models and SQL pipelines into live Power BI dashboards, Streamlit tools, and lightweight web apps so non-technical teams can explore scenarios and filter KPIs without code.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-kicker">Unstructured Data</span>
+            <h3>Text Intelligence &amp; Applied NLP</h3>
+            <p>Not all business data sits in neat tables. I build NLP pipelines for sentiment tracking, deduplication, classification, and signal extraction from reviews, tickets, and news feeds using practical transformer models.</p>
+          </div>
+        </div>
+
+        <!-- PRICING MODELS -->
+        <div class="pricing-grid">
+          <div class="card pricing-card">
+            <div class="pricing-header">
+              <span class="card-kicker">Flexible Advisory</span>
+              <span class="price-pill">€50 / hr</span>
+            </div>
+            <h3>Hourly Consulting &amp; Diagnostics</h3>
+            <p>Best for troubleshooting messy datasets, auditing KPI pipelines, optimizing existing SQL/Python/Power BI setups, or scoping ML and agentic AI ideas—billed strictly for the hours you use.</p>
+            <ul class="service-list">
+              <li>Data quality audits &amp; root-cause analysis</li>
+              <li>Warehouse, logistics &amp; marketing KPI diagnostics</li>
+              <li>1-on-1 architecture &amp; AI workflow advisory</li>
+            </ul>
+          </div>
+
+          <div class="card pricing-card featured">
+            <div class="pricing-header">
+              <span class="card-kicker">End-to-End Delivery</span>
+              <span class="price-pill outline">Custom Package</span>
+            </div>
+            <h3>Fixed-Scope Project Builds</h3>
+            <p>Prefer predictable budgeting for a full build? We agree on scope, milestones, and a single fixed fee upfront—delivering a tested, documented system with no surprise billing.</p>
+            <ul class="service-list">
+              <li>Automated data pipelines, ETL &amp; BI dashboards</li>
+              <li>SLA risk, forecasting &amp; predictive pricing models</li>
+              <li>Agentic AI workflows, FastAPI backends &amp; web tools</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CONSULTATION & LIVE WEATHER STRIP -->
+        <div class="toolkit">
+          <div class="card consult-card">
+            <span class="card-kicker">Free Initial Consultation</span>
+            <h3 data-i18n="schedule_title">Book a Free 30-Min Discovery Call</h3>
+            <p data-i18n="schedule_text">Bring your messiest spreadsheet, operational bottleneck, or AI automation idea. We will map out the right approach—whether a quick €50/hr session or a scoped project package. Free, zero obligation.</p>
+            <button type="button" id="schedule-button" class="btn-primary" data-i18n="schedule_btn">Open Calendly</button>
+          </div>
+
+          <div class="card weather-card" id="weather-card">
+            <div class="wc-top">
+              <div>
+                <div class="wc-city-row">
+                  <span class="wc-city" id="wc-city">Dortmund, DE</span>
+                  <button type="button" class="wc-locate-btn" id="wc-locate-btn" title="Use my location">Use my location</button>
+                </div>
+                <div class="wc-condition" id="wc-condition">Loading local weather...</div>
+              </div>
+              <div class="wc-temp" id="wc-temp">--°C</div>
+            </div>
+
+            <div class="wc-mood">
+              <span class="wc-mood-label">Local Context</span>
+              <div class="wc-mood-text" id="weather-status">Checking Dortmund conditions...</div>
+            </div>
+
+            <div class="wc-stats">
+              <div class="wc-stat">
+                <div class="wc-stat-label">Humidity</div>
+                <div class="wc-stat-value"><span id="wc-humidity">--</span>%</div>
+              </div>
+              <div class="wc-stat">
+                <div class="wc-stat-label">Wind</div>
+                <div class="wc-stat-value"><span id="wc-wind">--</span> km/h</div>
+              </div>
+              <div class="wc-stat">
+                <div class="wc-stat-label">Feels Like</div>
+                <div class="wc-stat-value"><span id="wc-feels">--</span>°C</div>
+              </div>
+            </div>
+
+            <div class="wc-sun">
+              <div class="wc-sun-item">
+                <div class="wc-sun-label">Sunrise</div>
+                <div class="wc-sun-val" id="wc-sunrise">--:--</div>
+              </div>
+              <div class="wc-progress-wrap">
+                <div class="wc-track">
+                  <div class="wc-fill" id="wc-fill"></div>
+                  <div class="wc-dot" id="wc-dot"></div>
+                </div>
+              </div>
+              <div class="wc-sun-item wc-sun-end">
+                <div class="wc-sun-label">Sunset</div>
+                <div class="wc-sun-val" id="wc-sunset">--:--</div>
+              </div>
+            </div>
+
+            <div class="wc-updated" id="wc-updated">Updated shortly</div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="about-hero-split">
-        <div class="philosophy-manifesto">
-          <span class="manifesto-tag">EXPERIENCE &amp; CREDIBILITY</span>
-          <h3 class="manifesto-heading">Engineering rigor meets real-world commercial &amp; operational analytics.</h3>
-          <p class="manifesto-body">
-            My work sits at the intersection of <strong>data pipelines</strong>, <strong>applied data science</strong>, and <strong>agentic AI automation</strong>. With hands-on experience spanning automated European distribution operations and revenue-focused business analytics, I build systems with Python, SQL, Power BI, FastAPI, n8n, and modern ML/NLP frameworks—focused on turning noisy data into clear, repeatable execution across logistics, marketing, and operations.
+    <!-- EDITORIAL QUOTE SECTION -->
+    <section class="arena-quote-section" aria-label="Guiding quote">
+      <div class="container">
+        <blockquote class="arena-quote-card">
+          <p class="arena-quote-text">
+            “It is not the critic who counts; not the man who points out how the strong man stumbles, or where the doer of deeds could have done them better. The credit belongs to the man who is actually in the arena, whose face is marred by dust and sweat and blood; who strives valiantly; who errs, and comes short again and again, because there is no effort without error and shortcoming… so that his place shall never be with those cold and timid souls who neither know victory nor defeat.”
           </p>
-          <div class="impact-badges">
-            <span class="badge"><i class="icon">🚚</i> Supply Chain &amp; Logistics</span>
-            <span class="badge"><i class="icon">🤖</i> Agentic AI &amp; Automation</span>
-            <span class="badge"><i class="icon">⚙️</i> Data Pipelines &amp; ML</span>
-            <span class="badge"><i class="icon">📈</i> Marketing &amp; Pricing</span>
-          </div>
-        </div>
-
-        <div class="telemetry-counter-box">
-          <div class="counter-card">
-            <span class="counter-number" data-target="10">+10%</span>
-            <span class="counter-label">Regional Revenue Lift (Pricing Models)</span>
-          </div>
-          <div class="counter-card">
-            <span class="counter-number" data-target="50">€50/hr</span>
-            <span class="counter-label">Transparent Base Consulting Rate</span>
-          </div>
-          <div class="counter-card">
-            <span class="counter-number" data-target="0">€0</span>
-            <span class="counter-label">Initial 30-Min Discovery Call</span>
-          </div>
-        </div>
+          <footer class="arena-quote-author">
+            <span class="author-line"></span>
+            <span>Theodore Roosevelt <span class="author-meta">· Citizenship in a Republic, 1910</span></span>
+          </footer>
+        </blockquote>
       </div>
+    </section>
 
-      <h3 class="subsection-title">Selected Domain Experience</h3>
-      <div class="cosmic-timeline">
-        <div class="timeline-line"></div>
+    <!-- ABOUT & EXPERIENCE SECTION -->
+    <section id="about" class="page-section band-light">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Background</span>
+          <h2 data-i18n="nav_about">About &amp; Experience</h2>
+        </div>
 
-        <div class="timeline-node">
-          <div class="node-marker"></div>
-          <div class="node-content">
-            <span class="node-meta">EUROPEAN SUPPLY CHAIN &amp; DATA WAREHOUSE ANALYST at Levi Strauss and Co.</span>
+        <div class="about-hero-split">
+          <div class="about-bio">
+            <h3>Engineering rigor meets commercial &amp; operational analytics.</h3>
+            <p>
+              My work sits at the intersection of <strong>data pipelines</strong>, <strong>applied data science</strong>, and <strong>agentic AI automation</strong>. With hands-on experience spanning automated European distribution operations and revenue-focused business analytics, I build systems with Python, SQL, Power BI, FastAPI, n8n, and modern ML/NLP frameworks—focused on turning noisy data into clear, repeatable execution across logistics, marketing, and operations.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Supply Chain &amp; Logistics</span>
+              <span class="tag">Agentic AI &amp; Automation</span>
+              <span class="tag">Data Pipelines &amp; ML</span>
+              <span class="tag">Marketing &amp; Pricing</span>
+            </div>
+          </div>
+
+          <div class="counter-stack">
+            <div class="counter-card">
+              <span class="counter-number">+10%</span>
+              <span class="counter-label">Regional Revenue Lift (Pricing Models)</span>
+            </div>
+            <div class="counter-card">
+              <span class="counter-number">€50/hr</span>
+              <span class="counter-label">Transparent Base Consulting Rate</span>
+            </div>
+            <div class="counter-card">
+              <span class="counter-number">€0</span>
+              <span class="counter-label">Initial 30-Min Discovery Call</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Selected Domain Experience</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-meta">European Supply Chain &amp; Warehouse Operations</span>
             <h4>Distribution KPI Pipelines, Forecasting &amp; SLA Risk</h4>
             <p>Worked inside high-volume automated distribution center operations in Germany—building and maintaining reporting pipelines, tracking daily logistics KPIs, and updating operational forecasts to help teams catch bottlenecks early and act on trustworthy numbers.</p>
           </div>
-        </div>
 
-        <div class="timeline-node">
-          <div class="node-marker"></div>
-          <div class="node-content">
-            <span class="node-meta">MARKETING, PRICING &amp; BUSINESS ANALYTICS</span>
+          <div class="timeline-item">
+            <span class="timeline-meta">Marketing, Pricing &amp; Business Analytics</span>
             <h4>Infolink Limited — CRM Automation &amp; Predictive Pricing</h4>
-            <p>Automated cross-departmental CRM workflows and developed predictive pricing models that contributed to a 10% regional revenue increase, replacing slow manual spreadsheets with scalable analytical processes.</p>
+            <p>Automated cross-departmental CRM workflows and developed predictive pricing models that contributed to a 10% regional revenue increase—replacing slow manual spreadsheets with scalable analytical processes.</p>
           </div>
-        </div>
 
-        <div class="timeline-node">
-          <div class="node-marker"></div>
-          <div class="node-content">
-            <span class="node-meta">ADVANCED MODELING &amp; APPLIED SYSTEMS · GERMANY &amp; ITALY</span>
+          <div class="timeline-item">
+            <span class="timeline-meta">Advanced Modeling &amp; Applied Systems · Germany &amp; Italy</span>
             <h4>TU Dortmund &amp; University of Naples Federico II</h4>
-            <p>Combined advanced statistical learning, machine learning, and NLP (M.Sc. Data Science) with an Erasmus+ Blended Intensive Program, architecting real-world data pipelines in international teams alongside an Electrical &amp; Electronic Engineering foundation.</p>
+            <p>Combined advanced statistical learning, machine learning, and NLP (M.Sc. Data Science) with an Erasmus+ Blended Intensive Program—architecting real-world data pipelines in international teams alongside an Electrical &amp; Electronic Engineering foundation.</p>
           </div>
         </div>
-      </div>
 
-      <h3 class="subsection-title">Applied Builds &amp; Beyond the Terminal</h3>
-      <div class="bento-lifestyle-grid">
-
-        <div class="bento-box wide venture-box">
-          <div class="bento-glow-overlay"></div>
-          <div class="bento-inner">
-            <span class="bento-tag text-orange">PRODUCTION PROTOTYPES &amp; AGENTIC AI</span>
+        <h3 class="subsection-title">Applied Builds &amp; Beyond Work</h3>
+        <div class="builds-grid">
+          <div class="card build-wide">
+            <span class="card-kicker">Production Prototypes &amp; Agentic AI</span>
             <h4>SLA Risk Monitoring, FactLens &amp; Human-in-the-Loop Workflows</h4>
-            <p>From an interactive <strong>Supply Chain SLA Risk dashboard</strong> (0.785 ROC-AUC logistic regression model for spotting delivery risk) and <strong>FactLens</strong> (FastAPI + React NLP credibility engine using VADER, DistilBERT, and TF-IDF deduplication) to <strong>agentic AI automation workflows</strong> designed for customer service and internal operations, I turn data science concepts into working tools teams can use right away.</p>
+            <p>From an interactive <strong>Supply Chain SLA Risk dashboard</strong> (0.785 ROC-AUC logistic regression model) and <strong>FactLens</strong> (FastAPI + React NLP credibility engine using VADER, DistilBERT, and TF-IDF deduplication) to <strong>agentic AI automation workflows</strong> designed for customer service and internal operations, I turn data science concepts into working tools teams can use right away.</p>
           </div>
-        </div>
 
-        <div class="bento-box culinary-box">
-          <div class="bento-glow-overlay"></div>
-          <div class="bento-inner">
-            <span class="bento-tag text-emerald">SUSTAINABILITY &amp; PURPOSE</span>
+          <div class="card">
+            <span class="card-kicker">Sustainability</span>
             <h4>Co-Founder, Planet Army</h4>
-            <p>Co-founded a community-driven tree-planting and sustainability initiative rooted in Dhaka &amp; Gazipur, bringing the same long-term, ethical mindset to sustainable ventures.</p>
+            <p>Co-founded a community-driven tree-planting and sustainability initiative rooted in Dhaka &amp; Gazipur—bringing the same long-term, ethical mindset to technology and data projects.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-kicker">Off the Clock</span>
+            <h4>Cooking, Photography &amp; Web Design</h4>
+            <p>Outside of pipelines, agents, and models, I experiment with Continental, Italian, and German cooking, explore visual storytelling, and build clean, responsive websites for local founders and creatives.</p>
           </div>
         </div>
-
-        <div class="bento-box intelligence-box">
-          <div class="bento-glow-overlay"></div>
-          <div class="bento-inner">
-            <span class="bento-tag text-blue">OFF THE CLOCK</span>
-            <h4>Global Cuisines &amp; Design</h4>
-            <p>Outside of pipelines, agents, and models, I experiment with Continental, Italian, and German cooking, explore visual storytelling, and build clean, responsive web experiences for local founders and creatives.</p>
-          </div>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- ============================================================================ -->
-    <!-- SECTION I: HIGH-CONTRAST SECURE CONTACT MATRIX                               -->
-    <!-- ============================================================================ -->
-    <section id="contact" class="section">
-      <h2 data-i18n="nav_contact">Contact</h2>
-      <p class="contact-subtitle">Need to fix a warehouse or supply chain bottleneck, automate a pipeline, build an agentic AI workflow, or turn marketing data into clear ROI? Reach out directly or book your free 30-minute discovery call above.</p>
-
-      <div class="contact-grid">
-
-        <a href="mailto:sadatmahmud334@gmail.com" class="contact-card" target="_blank" rel="noopener noreferrer">
-          <div class="contact-icon email-glow">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-          </div>
-          <div class="contact-details">
-            <h3>Email</h3>
-            <p>sadatmahmud334@gmail.com</p>
-          </div>
-        </a>
-
-        <a href="https://www.linkedin.com/in/sadatmahmud" class="contact-card" target="_blank" rel="noopener noreferrer">
-          <div class="contact-icon linkedin-glow">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-            </svg>
-          </div>
-          <div class="contact-details">
-            <h3>LinkedIn</h3>
-            <p>linkedin.com/in/sadatmahmud</p>
-          </div>
-        </a>
-
-        <a href="https://github.com/SADAT334" class="contact-card" target="_blank" rel="noopener noreferrer">
-          <div class="contact-icon github-glow">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-            </svg>
-          </div>
-          <div class="contact-details">
-            <h3>GitHub</h3>
-            <p>github.com/SADAT334</p>
-          </div>
-        </a>
-
       </div>
     </section>
 
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Get in Touch</span>
+          <h2 data-i18n="nav_contact">Contact</h2>
+          <p class="section-desc">Need to fix a supply chain bottleneck, automate a pipeline, build an agentic AI workflow, or turn marketing data into clear ROI? Reach out directly.</p>
+        </div>
+
+        <div class="contact-grid">
+          <a href="mailto:sadatmahmud334@gmail.com" class="contact-card" target="_blank" rel="noopener noreferrer">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <div class="contact-details">
+              <h3>Email</h3>
+              <p>sadatmahmud334@gmail.com</p>
+            </div>
+          </a>
+
+          <a href="https://www.linkedin.com/in/sadatmahmud" class="contact-card" target="_blank" rel="noopener noreferrer">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </div>
+            <div class="contact-details">
+              <h3>LinkedIn</h3>
+              <p>linkedin.com/in/sadatmahmud</p>
+            </div>
+          </a>
+
+          <a href="https://github.com/SADAT334" class="contact-card" target="_blank" rel="noopener noreferrer">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </div>
+            <div class="contact-details">
+              <h3>GitHub</h3>
+              <p>github.com/SADAT334</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <p data-i18n="footer_text">© <span id="year"></span> Sadat Mahmud. All rights reserved.</p>
+    </footer>
   </main>
 
-
-  <!-- ============================================================================ -->
-  <!-- SECTION J: SYSTEM RUNTIME FOOTER ROW                                         -->
-  <!-- ============================================================================ -->
-  <footer class="main-footer">
-    <p data-i18n="footer_text">© <span id="year"></span> Sadat Mahmud. All rights reserved.</p>
-  </footer>
-
-
-  <!-- ============================================================================ -->
-  <!-- SECTION K: GLOBAL ENGINE SCRIPTS SETUP                                       -->
-  <!-- ============================================================================ -->
+  <!-- Core Scripts -->
   <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript"></script>
   <script src="script.js"></script>
 
@@ -461,650 +418,362 @@
   </script>
   <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-<!-- === SADAT'S AI ASSISTANT CHAT WIDGET (FASTAPI + CONTACT POPUP) === -->
-<style>
-  #sadat-ai-widget,
-  #sadat-ai-widget * {
-    box-sizing: border-box;
-  }
+  <!-- === SADAT'S AI ASSISTANT CHAT WIDGET (RESTYLED TO MATCH WHITE & GREEN THEME) === -->
+  <style>
+    #sadat-ai-widget, #sadat-ai-widget * { box-sizing: border-box; }
+    #sadat-ai-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #ai-launcher-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 3px solid #639A00;
+      cursor: pointer;
+      background: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #ai-launcher-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 28px rgba(99, 154, 0, 0.3);
+    }
+    #ai-launcher-btn img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+    #ai-launcher-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      width: 12px;
+      height: 12px;
+      background-color: #639A00;
+      border: 2px solid #FFFFFF;
+      border-radius: 50%;
+    }
+    #ai-chat-window {
+      position: absolute;
+      bottom: 78px;
+      right: 0;
+      width: 370px;
+      max-width: calc(100vw - 32px);
+      height: 510px;
+      max-height: calc(100dvh - 110px);
+      background: #FFFFFF;
+      border: 1px solid #D9E0D7;
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #ai-chat-window.expanded {
+      width: 520px;
+      max-width: calc(100vw - 48px);
+      height: 660px;
+    }
+    #ai-chat-header {
+      padding: 12px 16px;
+      background: #639A00;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ai-header-info { display: flex; align-items: center; gap: 10px; }
+    .ai-header-info img {
+      width: 40px; height: 40px; border-radius: 50%;
+      object-fit: cover; object-position: center 20%;
+      border: 2px solid #FFFFFF;
+    }
+    .ai-header-text h4 { margin: 0; color: #FFFFFF; font-size: 15px; font-weight: 600; }
+    .ai-header-text span { color: rgba(255,255,255,0.88); font-size: 12px; }
+    .ai-header-controls { display: flex; align-items: center; gap: 4px; }
+    #ai-expand-btn, #ai-close-btn {
+      background: none; border: none; color: #FFFFFF; cursor: pointer;
+      font-size: 16px; padding: 4px 7px; border-radius: 4px;
+    }
+    #ai-close-btn { font-size: 20px; }
+    #ai-expand-btn:hover, #ai-close-btn:hover { background: rgba(255,255,255,0.18); }
+    #ai-chat-messages {
+      flex: 1; padding: 14px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px;
+      background: #F6F8F5;
+    }
+    .ai-message {
+      max-width: 85%; padding: 9px 13px; border-radius: 10px;
+      font-size: 14px; line-height: 1.5; word-wrap: break-word;
+    }
+    .ai-message.bot {
+      background: #FFFFFF; color: #1E2421; align-self: flex-start;
+      border: 1px solid #DDE3DB;
+    }
+    .ai-message.user {
+      background: #639A00; color: #FFFFFF; align-self: flex-end;
+    }
+    .ai-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .ai-choice-btn {
+      background: #F0F6E6; color: #4A7300; border: 1px solid #639A00;
+      border-radius: 6px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .ai-choice-btn:hover { background: #639A00; color: #FFFFFF; }
+    .ai-download-btn {
+      display: inline-block; margin-top: 8px; background: #639A00; color: #FFFFFF;
+      text-decoration: none; padding: 7px 12px; border-radius: 6px; font-size: 12.5px; font-weight: 600;
+    }
+    .ai-download-btn:hover { background: #4F7B00; }
+    #ai-chat-input-area {
+      padding: 10px 12px; background: #FFFFFF; border-top: 1px solid #DDE3DB;
+      display: flex; gap: 8px;
+    }
+    #ai-user-input {
+      flex: 1; min-width: 0; background: #F6F8F5; border: 1px solid #CDD5CA;
+      border-radius: 6px; padding: 9px 11px; color: #1E2421; font-size: 14px; outline: none;
+    }
+    #ai-user-input:focus { border-color: #639A00; background: #FFFFFF; }
+    #ai-send-btn {
+      background: #639A00; color: #FFFFFF; border: none; border-radius: 6px;
+      padding: 0 16px; font-weight: 600; cursor: pointer;
+    }
+    #ai-send-btn:hover { background: #4F7B00; }
+    #ai-contact-popup {
+      position: absolute; inset: 0; background: rgba(30, 36, 33, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; z-index: 20;
+    }
+    .ai-contact-card {
+      width: 100%; background: #FFFFFF; border: 1px solid #DDE3DB;
+      border-radius: 10px; padding: 18px; box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+    }
+    .ai-contact-card h4 { margin: 0 0 6px 0; color: #1E2421; font-size: 15px; }
+    .ai-contact-card p { margin: 0 0 12px 0; color: #4A544E; font-size: 12.5px; line-height: 1.45; }
+    .ai-contact-card input {
+      width: 100%; margin-bottom: 9px; padding: 8px 10px; background: #F6F8F5;
+      border: 1px solid #CDD5CA; border-radius: 6px; color: #1E2421; font-size: 13px; outline: none;
+    }
+    .ai-contact-card input:focus { border-color: #639A00; background: #FFFFFF; }
+    .ai-gdpr-note { font-size: 11px !important; color: #6B756F !important; }
+    .ai-contact-actions { display: flex; flex-direction: column; gap: 7px; }
+    #ai-contact-submit {
+      background: #639A00; color: #FFFFFF; border: none; border-radius: 6px;
+      padding: 9px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    #ai-contact-skip {
+      background: #FFFFFF; color: #4A544E; border: 1px solid #CDD5CA;
+      border-radius: 6px; padding: 8px; font-size: 12.5px; cursor: pointer;
+    }
+    @media (max-width: 600px) {
+      #sadat-ai-widget { bottom: 16px; right: 16px; }
+      #ai-launcher-btn { width: 56px; height: 56px; }
+      #ai-chat-window { bottom: 68px; width: calc(100vw - 32px); max-width: calc(100vw - 32px); }
+    }
+  </style>
 
-  #sadat-ai-widget {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 9999;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-
-  #ai-launcher-btn {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    border: 2.5px solid rgba(16, 185, 129, 0.72);
-    cursor: pointer;
-    background: #0b0f19;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    overflow: hidden;
-    position: relative;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  #ai-launcher-btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 12px 32px rgba(16, 185, 129, 0.35), 0 0 0 4px rgba(16, 185, 129, 0.22);
-  }
-
-  #ai-launcher-btn img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 20%;
-  }
-
-  #ai-launcher-btn::after {
-    content: '';
-    position: absolute;
-    bottom: 4px;
-    right: 4px;
-    width: 12px;
-    height: 12px;
-    background-color: #22c55e;
-    border: 2px solid #0b0f19;
-    border-radius: 50%;
-  }
-
-  #ai-chat-window {
-    position: absolute;
-    bottom: 88px;
-    right: 0;
-    width: 370px;
-    max-width: calc(100vw - 32px);
-    height: 520px;
-    max-height: calc(100dvh - 120px);
-    background: linear-gradient(145deg, #0f172a 0%, #030712 100%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 16px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
-    display: none;
-    flex-direction: column;
-    overflow: hidden;
-    animation: fadeInWindow 0.25s ease-out forwards;
-  }
-
-  @keyframes fadeInWindow {
-    from { opacity: 0; transform: translateY(10px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  #ai-chat-header {
-    padding: 14px 16px;
-    background: rgba(15, 23, 42, 0.95);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .ai-header-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .ai-header-info img {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center 20%;
-    border: 2px solid rgba(16, 185, 129, 0.72);
-    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
-  }
-
-  .ai-header-text h4 {
-    margin: 0;
-    color: #f8fafc;
-    font-size: 15px;
-    font-weight: 600;
-  }
-
-  .ai-header-text span {
-    color: #10b981;
-    font-size: 12px;
-  }
-
-  .ai-header-controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  #ai-expand-btn,
-  #ai-close-btn {
-    background: none;
-    border: none;
-    color: #94a3b8;
-    cursor: pointer;
-    font-size: 16px;
-    line-height: 1;
-    padding: 5px 7px;
-    border-radius: 6px;
-    transition: background 0.2s, color 0.2s;
-  }
-
-  #ai-close-btn {
-    font-size: 20px;
-    padding: 2px 6px;
-  }
-
-  #ai-expand-btn:hover,
-  #ai-close-btn:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #f8fafc;
-  }
-
-  #ai-chat-window.expanded {
-    width: 540px;
-    max-width: calc(100vw - 48px);
-    height: 700px;
-    max-height: calc(100dvh - 120px);
-  }
-
-  #ai-chat-messages {
-    flex: 1;
-    padding: 16px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    scroll-behavior: smooth;
-  }
-
-  .ai-message {
-    max-width: 84%;
-    padding: 10px 14px;
-    border-radius: 12px;
-    font-size: 14px;
-    line-height: 1.5;
-    word-wrap: break-word;
-  }
-
-  .ai-message.bot {
-    background: rgba(30, 41, 59, 0.85);
-    color: #e2e8f0;
-    align-self: flex-start;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-bottom-left-radius: 4px;
-  }
-
-  .ai-message.user {
-    background: #0284c7;
-    color: #ffffff;
-    align-self: flex-end;
-    border-bottom-right-radius: 4px;
-  }
-
-  .ai-actions-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 8px;
-  }
-
-  .ai-choice-btn {
-    background: rgba(16, 185, 129, 0.15);
-    color: #34d399;
-    border: 1px solid rgba(16, 185, 129, 0.45);
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .ai-choice-btn:hover {
-    background: rgba(16, 185, 129, 0.28);
-  }
-
-  .ai-download-btn {
-    display: inline-block;
-    margin-top: 8px;
-    background: #10b981;
-    color: #030712;
-    text-decoration: none;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 12.5px;
-    font-weight: 700;
-  }
-
-  .ai-download-btn:hover {
-    background: #34d399;
-  }
-
-  #ai-chat-input-area {
-    padding: 12px 14px;
-    background: rgba(3, 7, 18, 0.95);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    gap: 8px;
-  }
-
-  #ai-user-input {
-    flex: 1;
-    min-width: 0;
-    background: rgba(15, 23, 42, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 8px;
-    padding: 10px 12px;
-    color: #f8fafc;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-
-  #ai-user-input:focus {
-    border-color: #10b981;
-  }
-
-  #ai-send-btn {
-    background: #10b981;
-    color: #030712;
-    border: none;
-    border-radius: 8px;
-    padding: 0 16px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-
-  #ai-send-btn:hover {
-    background: #34d399;
-  }
-
-  /* === OPTIONAL GDPR CONTACT POPUP OVERLAY === */
-  #ai-contact-popup {
-    position: absolute;
-    inset: 0;
-    background: rgba(3, 7, 18, 0.92);
-    backdrop-filter: blur(8px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    overflow-y: auto;
-    z-index: 20;
-    animation: fadeInWindow 0.2s ease-out forwards;
-  }
-
-  .ai-contact-card {
-    width: 100%;
-    background: #0f172a;
-    border: 1px solid rgba(16, 185, 129, 0.35);
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
-  }
-
-  .ai-contact-card h4 {
-    margin: 0 0 6px 0;
-    color: #f8fafc;
-    font-size: 15px;
-  }
-
-  .ai-contact-card p {
-    margin: 0 0 14px 0;
-    color: #94a3b8;
-    font-size: 12.5px;
-    line-height: 1.45;
-  }
-
-  .ai-contact-card input {
-    width: 100%;
-    margin-bottom: 10px;
-    padding: 9px 11px;
-    background: rgba(3, 7, 18, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 8px;
-    color: #f8fafc;
-    font-size: 13px;
-    outline: none;
-  }
-
-  .ai-contact-card input:focus {
-    border-color: #10b981;
-  }
-
-  .ai-gdpr-note {
-    font-size: 11px !important;
-    color: #64748b !important;
-    margin-bottom: 12px !important;
-  }
-
-  .ai-contact-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  #ai-contact-submit {
-    background: #f97316;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    padding: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-
-  #ai-contact-submit:hover {
-    background: #ea580c;
-  }
-
-  #ai-contact-skip {
-    background: transparent;
-    color: #cbd5e1;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 8px;
-    padding: 9px;
-    font-size: 12.5px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  #ai-contact-skip:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-  }
-</style>
-
-<!-- Widget Markup -->
-<div id="sadat-ai-widget">
-  <div id="ai-chat-window">
-    <div id="ai-chat-header">
-      <div class="ai-header-info">
-        <img src="Assets/Chat Folder/Karolin.jpg" alt="Karoline">
-        <div class="ai-header-text">
-          <h4>Karoline</h4>
-          <span>Personal Press Secretary · Online</span>
+  <div id="sadat-ai-widget">
+    <div id="ai-chat-window">
+      <div id="ai-chat-header">
+        <div class="ai-header-info">
+          <img src="Assets/Chat Folder/Karolin.jpg" alt="Karoline">
+          <div class="ai-header-text">
+            <h4>Karoline</h4>
+            <span>Personal Press Secretary · Online</span>
+          </div>
+        </div>
+        <div class="ai-header-controls">
+          <button type="button" id="ai-expand-btn" aria-label="Expand chat box" title="Expand chat box">⛶</button>
+          <button type="button" id="ai-close-btn" aria-label="Close chat" title="Close chat">&times;</button>
         </div>
       </div>
-      <div class="ai-header-controls">
-        <button type="button" id="ai-expand-btn" aria-label="Expand chat box" title="Expand chat box">⛶</button>
-        <button type="button" id="ai-close-btn" aria-label="Close chat" title="Close chat">&times;</button>
-      </div>
-    </div>
 
-    <div id="ai-chat-messages">
-      <div class="ai-message bot">
-        Hi, I'm Karoline, Sadat's personal press secretary. He's probably busy building a data pipeline, tuning an ML model, or wiring up an agentic AI workflow. Ask me about his expertise, rates, or projects!
-      </div>
-    </div>
-
-    <div id="ai-chat-input-area">
-      <input type="text" id="ai-user-input" placeholder="Ask anything about Sadat..." />
-      <button type="button" id="ai-send-btn">Send</button>
-    </div>
-
-    <!-- Optional Contact Popup (Triggers after first reply) -->
-    <div id="ai-contact-popup">
-      <form class="ai-contact-card" id="ai-contact-form">
-        <h4>Want Sadat to write you back?</h4>
-        <p>Feel free to share any basic info below so Sadat can reach you personally—or skip and keep chatting anonymously.</p>
-
-        <input type="text" id="ai-c-name" placeholder="Name (optional)" />
-        <input type="email" id="ai-c-email" placeholder="Email (optional)" />
-        <input type="text" id="ai-c-linkedin" placeholder="LinkedIn URL (optional)" />
-        <input type="text" id="ai-c-whatsapp" placeholder="WhatsApp number (optional)" />
-
-        <p class="ai-gdpr-note">🔒 All fields are optional. We strictly follow the Data Protection Act (GDPR).</p>
-
-        <div class="ai-contact-actions">
-          <button type="submit" id="ai-contact-submit">Share with Sadat</button>
-          <button type="button" id="ai-contact-skip">Skip &amp; Chat Anonymously</button>
+      <div id="ai-chat-messages">
+        <div class="ai-message bot">
+          Hi, I'm Karoline, Sadat's personal press secretary. Ask me about his data pipelines, supply chain work, agentic AI systems, consulting rates, or resume!
         </div>
-      </form>
+      </div>
+
+      <div id="ai-chat-input-area">
+        <input type="text" id="ai-user-input" placeholder="Ask anything about Sadat..." />
+        <button type="button" id="ai-send-btn">Send</button>
+      </div>
+
+      <div id="ai-contact-popup">
+        <form class="ai-contact-card" id="ai-contact-form">
+          <h4>Want Sadat to write you back?</h4>
+          <p>Feel free to share any basic info below so Sadat can reach you personally—or skip and keep chatting anonymously.</p>
+          <input type="text" id="ai-c-name" placeholder="Name (optional)" />
+          <input type="email" id="ai-c-email" placeholder="Email (optional)" />
+          <input type="text" id="ai-c-linkedin" placeholder="LinkedIn URL (optional)" />
+          <input type="text" id="ai-c-whatsapp" placeholder="WhatsApp number (optional)" />
+          <p class="ai-gdpr-note">All fields are optional. We follow GDPR data protection guidelines.</p>
+          <div class="ai-contact-actions">
+            <button type="submit" id="ai-contact-submit">Share with Sadat</button>
+            <button type="button" id="ai-contact-skip">Skip &amp; Chat Anonymously</button>
+          </div>
+        </form>
+      </div>
     </div>
+
+    <button type="button" id="ai-launcher-btn" title="Chat with Karoline">
+      <img src="Assets/Chat Folder/Karolin.jpg" alt="Chat Avatar">
+    </button>
   </div>
 
-  <!-- Floating Launcher Button -->
-  <button type="button" id="ai-launcher-btn" title="Chat with Karoline">
-    <img src="Assets/Chat Folder/Karolin.jpg" alt="Chat Avatar">
-  </button>
-</div>
+  <script>
+    const API_BASE_URL = "https://my-website-chat-bot.onrender.com";
+    const launcherBtn = document.getElementById('ai-launcher-btn');
+    const chatWindow = document.getElementById('ai-chat-window');
+    const closeBtn = document.getElementById('ai-close-btn');
+    const expandBtn = document.getElementById('ai-expand-btn');
+    const sendBtn = document.getElementById('ai-send-btn');
+    const userInput = document.getElementById('ai-user-input');
+    const chatMessages = document.getElementById('ai-chat-messages');
+    const contactPopup = document.getElementById('ai-contact-popup');
+    const contactForm = document.getElementById('ai-contact-form');
+    const contactSkipBtn = document.getElementById('ai-contact-skip');
 
-<!-- Widget Logic Script -->
-<script>
-  const API_BASE_URL = "https://my-website-chat-bot.onrender.com";
-
-  const launcherBtn = document.getElementById('ai-launcher-btn');
-  const chatWindow = document.getElementById('ai-chat-window');
-  const closeBtn = document.getElementById('ai-close-btn');
-  const expandBtn = document.getElementById('ai-expand-btn');
-  const sendBtn = document.getElementById('ai-send-btn');
-  const userInput = document.getElementById('ai-user-input');
-  const chatMessages = document.getElementById('ai-chat-messages');
-
-  const contactPopup = document.getElementById('ai-contact-popup');
-  const contactForm = document.getElementById('ai-contact-form');
-  const contactSkipBtn = document.getElementById('ai-contact-skip');
-
-  const RESUME_FILES = {
-    en: {
-      label: "Download Sadat's Resume (English PDF)",
-      url: "Assets/Resume_Sadat_Mahmud_EN.pdf",
-      filename: "Resume_Sadat_Mahmud_EN.pdf"
-    },
-    de: {
-      label: "Lebenslauf herunterladen (Deutsch PDF)",
-      url: "Assets/Lebenslauf_Sadat_Mahmud-4.pdf",
-      filename: "Lebenslauf_Sadat_Mahmud-4.pdf"
-    }
-  };
-
-  let chatHistory = [];
-  let contactPopupShown = sessionStorage.getItem('karoline_contact_shown') === 'true';
-  let resumeFlowState = 'idle';
-
-  function warmUpBackend() {
-    fetch(`${API_BASE_URL}/`, { method: 'GET', mode: 'no-cors' }).catch(() => {});
-  }
-
-  launcherBtn.addEventListener('click', () => {
-    const isVisible = chatWindow.style.display === 'flex';
-    chatWindow.style.display = isVisible ? 'none' : 'flex';
-    if (!isVisible) {
-      userInput.focus();
-      warmUpBackend();
-    }
-  });
-
-  closeBtn.addEventListener('click', () => {
-    chatWindow.style.display = 'none';
-  });
-
-  expandBtn.addEventListener('click', () => {
-    const isExpanded = chatWindow.classList.toggle('expanded');
-    expandBtn.textContent = isExpanded ? '🗗' : '⛶';
-    expandBtn.setAttribute('aria-label', isExpanded ? 'Restore chat box size' : 'Expand chat box');
-    expandBtn.setAttribute('title', isExpanded ? 'Restore chat box size' : 'Expand chat box');
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  });
-
-  function appendMessage(text, sender) {
-    const msgDiv = document.createElement('div');
-    msgDiv.classList.add('ai-message', sender);
-    msgDiv.textContent = text;
-    chatMessages.appendChild(msgDiv);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-    return msgDiv;
-  }
-
-  function appendLanguagePromptBubble() {
-    const box = document.createElement('div');
-    box.classList.add('ai-message', 'bot');
-    box.innerHTML = `
-      <div>Yes, of course—Sadat has both an English resume and a German Lebenslauf. In what language are you asking? Choose below:</div>
-      <div class="ai-actions-row">
-        <button type="button" class="ai-choice-btn" data-lang="en">English</button>
-        <button type="button" class="ai-choice-btn" data-lang="de">Deutsch</button>
-      </div>
-    `;
-
-    box.querySelectorAll('.ai-choice-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const lang = btn.getAttribute('data-lang');
-        const file = RESUME_FILES[lang];
-
-        const userPick = document.createElement('div');
-        userPick.classList.add('ai-message', 'user');
-        userPick.textContent = lang === 'de' ? 'Deutsch' : 'English';
-        chatMessages.appendChild(userPick);
-
-        const dlCard = document.createElement('div');
-        dlCard.classList.add('ai-message', 'bot');
-        dlCard.innerHTML = `
-          <div>${
-            lang === 'de'
-              ? 'Alles klar—hier ist Sadats Lebenslauf auf Deutsch zum direkten Herunterladen:'
-              : 'Got it—here is Sadat’s English resume ready to download directly:'
-          }</div>
-          <a href="${file.url}" download="${file.filename}" class="ai-download-btn">${file.label}</a>
-        `;
-        chatMessages.appendChild(dlCard);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-        resumeFlowState = 'idle';
-      });
-    });
-
-    chatMessages.appendChild(box);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-    resumeFlowState = 'language_shown';
-  }
-
-  function handleConversationalResumeFlow(userText) {
-    const clean = userText.trim().toLowerCase();
-    const askedForResume = /\b(cv|resume|lebenslauf)\b/.test(clean);
-    const saidYes = /^(yes|yeah|yep|yup|sure|please|pls|ok|okay|go ahead|yes please|ja|gerne|bitte)\b/.test(clean)
-      || /\b(want it|need it|give me|send it|share it|yes i do)\b/.test(clean);
-
-    if (askedForResume || (resumeFlowState === 'offered' && saidYes)) {
-      appendLanguagePromptBubble();
-      return;
-    }
-  }
-
-  function showContactPopupOnce() {
-    if (contactPopupShown) return;
-    contactPopupShown = true;
-    sessionStorage.setItem('karoline_contact_shown', 'true');
-    setTimeout(() => {
-      contactPopup.style.display = 'flex';
-    }, 650);
-  }
-
-  async function fetchChatWithRetry(payload, retries = 1) {
-    for (let attempt = 0; attempt <= retries; attempt++) {
-      try {
-        const res = await fetch(`${API_BASE_URL}/chat`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (!res.ok) {
-          if (attempt < retries && [502, 503, 504].includes(res.status)) {
-            await new Promise((r) => setTimeout(r, 2000));
-            continue;
-          }
-          throw new Error(`HTTP ${res.status}`);
-        }
-
-        return await res.json();
-      } catch (err) {
-        if (attempt < retries) {
-          await new Promise((r) => setTimeout(r, 2000));
-          continue;
-        }
-        throw err;
-      }
-    }
-  }
-
-  async function handleSendMessage() {
-    const text = userInput.value.trim();
-    if (!text) return;
-
-    appendMessage(text, 'user');
-    userInput.value = '';
-
-    const typingEl = appendMessage("Karoline is typing...", 'bot');
-
-    try {
-      const data = await fetchChatWithRetry({
-        message: text,
-        history: chatHistory
-      });
-      const reply = data.reply || "I've passed your message along to Sadat!";
-
-      typingEl.remove();
-      appendMessage(reply, 'bot');
-      handleConversationalResumeFlow(text);
-
-      chatHistory.push({ role: 'user', content: text });
-      chatHistory.push({ role: 'assistant', content: reply });
-
-      showContactPopupOnce();
-
-    } catch (err) {
-      console.error("Chat API error:", err);
-      typingEl.remove();
-      appendMessage("I'm having a brief connection hiccup, but your message is noted for Sadat.", 'bot');
-    }
-  }
-
-  sendBtn.addEventListener('click', handleSendMessage);
-  userInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      handleSendMessage();
-    }
-  });
-
-  contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const payload = {
-      name: document.getElementById('ai-c-name').value.trim() || null,
-      email: document.getElementById('ai-c-email').value.trim() || null,
-      linkedin: document.getElementById('ai-c-linkedin').value.trim() || null,
-      whatsapp: document.getElementById('ai-c-whatsapp').value.trim() || null
+    const RESUME_FILES = {
+      en: { label: "Download Sadat's Resume (English PDF)", url: "Assets/Resume_Sadat_Mahmud_EN.pdf", filename: "Resume_Sadat_Mahmud_EN.pdf" },
+      de: { label: "Lebenslauf herunterladen (Deutsch PDF)", url: "Assets/Lebenslauf_Sadat_Mahmud-4.pdf", filename: "Lebenslauf_Sadat_Mahmud-4.pdf" }
     };
 
-    contactPopup.style.display = 'none';
+    let chatHistory = [];
+    let contactPopupShown = sessionStorage.getItem('karoline_contact_shown') === 'true';
+    let resumeFlowState = 'idle';
 
-    try {
-      const res = await fetch(`${API_BASE_URL}/contact`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      appendMessage(data.message || "Got it—Sadat will reach out personally.", 'bot');
-    } catch (err) {
-      console.error("Contact API error:", err);
-      appendMessage("Thanks! Feel free to keep chatting.", 'bot');
+    function warmUpBackend() { fetch(`${API_BASE_URL}/`, { method: 'GET', mode: 'no-cors' }).catch(() => {}); }
+
+    launcherBtn.addEventListener('click', () => {
+      const isVisible = chatWindow.style.display === 'flex';
+      chatWindow.style.display = isVisible ? 'none' : 'flex';
+      if (!isVisible) { userInput.focus(); warmUpBackend(); }
+    });
+    closeBtn.addEventListener('click', () => { chatWindow.style.display = 'none'; });
+    expandBtn.addEventListener('click', () => {
+      const isExpanded = chatWindow.classList.toggle('expanded');
+      expandBtn.textContent = isExpanded ? '🗗' : '⛶';
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    });
+
+    function appendMessage(text, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.classList.add('ai-message', sender);
+      msgDiv.textContent = text;
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return msgDiv;
     }
 
-    userInput.focus();
-  });
+    function appendLanguagePromptBubble() {
+      const box = document.createElement('div');
+      box.classList.add('ai-message', 'bot');
+      box.innerHTML = `
+        <div>Yes—Sadat has both an English resume and a German Lebenslauf. Choose a language below:</div>
+        <div class="ai-actions-row">
+          <button type="button" class="ai-choice-btn" data-lang="en">English</button>
+          <button type="button" class="ai-choice-btn" data-lang="de">Deutsch</button>
+        </div>`;
+      box.querySelectorAll('.ai-choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-lang');
+          const file = RESUME_FILES[lang];
+          appendMessage(lang === 'de' ? 'Deutsch' : 'English', 'user');
+          const dlCard = document.createElement('div');
+          dlCard.classList.add('ai-message', 'bot');
+          dlCard.innerHTML = `<div>${lang === 'de' ? 'Hier ist Sadats Lebenslauf auf Deutsch:' : 'Here is Sadat’s English resume:'}</div><a href="${file.url}" download="${file.filename}" class="ai-download-btn">${file.label}</a>`;
+          chatMessages.appendChild(dlCard);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+          resumeFlowState = 'idle';
+        });
+      });
+      chatMessages.appendChild(box);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      resumeFlowState = 'language_shown';
+    }
 
-  contactSkipBtn.addEventListener('click', () => {
-    contactPopup.style.display = 'none';
-    userInput.focus();
-  });
-</script>
+    function handleConversationalResumeFlow(userText) {
+      const clean = userText.trim().toLowerCase();
+      const askedForResume = /\b(cv|resume|lebenslauf)\b/.test(clean);
+      const saidYes = /^(yes|yeah|yep|yup|sure|please|pls|ok|okay|go ahead|yes please|ja|gerne|bitte)\b/.test(clean)
+        || /\b(want it|need it|give me|send it|share it|yes i do)\b/.test(clean);
+      if (askedForResume || (resumeFlowState === 'offered' && saidYes)) appendLanguagePromptBubble();
+    }
 
+    function showContactPopupOnce() {
+      if (contactPopupShown) return;
+      contactPopupShown = true;
+      sessionStorage.setItem('karoline_contact_shown', 'true');
+      setTimeout(() => { contactPopup.style.display = 'flex'; }, 650);
+    }
+
+    async function fetchChatWithRetry(payload, retries = 1) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const res = await fetch(`${API_BASE_URL}/chat`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+          });
+          if (!res.ok) {
+            if (attempt < retries && [502, 503, 504].includes(res.status)) {
+              await new Promise((r) => setTimeout(r, 2000)); continue;
+            }
+            throw new Error(`HTTP ${res.status}`);
+          }
+          return await res.json();
+        } catch (err) {
+          if (attempt < retries) { await new Promise((r) => setTimeout(r, 2000)); continue; }
+          throw err;
+        }
+      }
+    }
+
+    async function handleSendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+      appendMessage(text, 'user');
+      userInput.value = '';
+      const typingEl = appendMessage("Karoline is typing...", 'bot');
+      try {
+        const data = await fetchChatWithRetry({ message: text, history: chatHistory });
+        const reply = data.reply || "I've passed your message along to Sadat!";
+        typingEl.remove();
+        appendMessage(reply, 'bot');
+        handleConversationalResumeFlow(text);
+        chatHistory.push({ role: 'user', content: text });
+        chatHistory.push({ role: 'assistant', content: reply });
+        showContactPopupOnce();
+      } catch (err) {
+        console.error("Chat API error:", err);
+        typingEl.remove();
+        appendMessage("I'm having a brief connection hiccup, but your message is noted for Sadat.", 'bot');
+      }
+    }
+
+    sendBtn.addEventListener('click', handleSendMessage);
+    userInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleSendMessage(); } });
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('ai-c-name').value.trim() || null,
+        email: document.getElementById('ai-c-email').value.trim() || null,
+        linkedin: document.getElementById('ai-c-linkedin').value.trim() || null,
+        whatsapp: document.getElementById('ai-c-whatsapp').value.trim() || null
+      };
+      contactPopup.style.display = 'none';
+      try {
+        const res = await fetch(`${API_BASE_URL}/contact`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        appendMessage(data.message || "Got it—Sadat will reach out personally.", 'bot');
+      } catch (err) {
+        appendMessage("Thanks! Feel free to keep chatting.", 'bot');
+      }
+      userInput.focus();
+    });
+    contactSkipBtn.addEventListener('click', () => { contactPopup.style.display = 'none'; userInput.focus(); });
+  </script>
 </body>
 </html>
