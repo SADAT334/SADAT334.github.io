@@ -5,13 +5,157 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sadat Mahmud | Data Science, Supply Chain &amp; Agentic AI</title>
 
+  <!-- Humanist Academic Font (TU Dortmund-inspired) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
   <!-- Calendly Core Widget Styling -->
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 
-  <!-- Clean White + TU-Green Sidebar Stylesheet -->
+  <!-- Shared White & TU-Green Sidebar Stylesheet -->
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Subtle Glassmorphic Multi-Layer Parallax Overrides -->
+  <style>
+    body {
+      font-family: "Source Sans 3", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #F4F7F2;
+    }
+
+    /* Fixed Multi-Layer Parallax Background behind Main Content */
+    .parallax-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background: linear-gradient(160deg, #FAFCF9 0%, #EEF4E7 45%, #F7FAF4 100%);
+    }
+
+    .parallax-layer {
+      position: absolute;
+      will-change: transform;
+      border-radius: 50%;
+    }
+
+    .parallax-wave-1 {
+      width: 900px;
+      height: 900px;
+      top: -280px;
+      right: -220px;
+      background: radial-gradient(circle at 35% 35%, rgba(99, 154, 0, 0.16) 0%, rgba(163, 204, 82, 0.08) 45%, transparent 72%);
+    }
+
+    .parallax-wave-2 {
+      width: 760px;
+      height: 760px;
+      top: 42%;
+      left: 140px;
+      background: radial-gradient(circle at 50% 50%, rgba(132, 184, 36, 0.12) 0%, rgba(99, 154, 0, 0.04) 55%, transparent 75%);
+    }
+
+    .parallax-wave-3 {
+      width: 680px;
+      height: 680px;
+      bottom: -240px;
+      right: 10%;
+      background: radial-gradient(circle at 50% 50%, rgba(79, 123, 0, 0.11) 0%, transparent 70%);
+    }
+
+    /* Frosted Glassmorphic Surfaces (Quiet, Human, Readable) */
+    .main-content {
+      background: transparent;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      background: transparent;
+    }
+
+    .hero-glass-panel {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px) saturate(120%);
+      -webkit-backdrop-filter: blur(16px) saturate(120%);
+      border: 1px solid rgba(99, 154, 0, 0.16);
+      border-radius: 12px;
+      padding: 2.75rem;
+      box-shadow: 0 18px 42px rgba(30, 36, 33, 0.06);
+    }
+
+    .page-section.band-light {
+      background: rgba(245, 247, 244, 0.52);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .page-section {
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .card,
+    .counter-card,
+    .hero-photo-card,
+    .arena-quote-card,
+    .contact-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(221, 227, 219, 0.9);
+      box-shadow: 0 10px 26px rgba(30, 36, 33, 0.04);
+    }
+
+    .arena-quote-section {
+      background: transparent;
+    }
+
+    .about-summary-strip {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    /* Clean portrait frame (no floating pills) */
+    .hero-photo-card {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      display: block;
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    @media (max-width: 968px) {
+      .hero-glass-panel {
+        padding: 1.75rem;
+      }
+
+      .hero-photo {
+        height: 320px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero-glass-panel {
+        padding: 1.25rem;
+      }
+    }
+  </style>
 </head>
 <body>
+
+  <!-- Multi-Layer Subtle Parallax Background -->
+  <div class="parallax-bg" aria-hidden="true">
+    <div class="parallax-layer parallax-wave-1" data-speed="0.08"></div>
+    <div class="parallax-layer parallax-wave-2" data-speed="-0.05"></div>
+    <div class="parallax-layer parallax-wave-3" data-speed="0.04"></div>
+  </div>
 
   <!-- Mobile Top Header (Shown only on tablets & phones) -->
   <div class="mobile-topbar">
@@ -24,7 +168,7 @@
     </button>
   </div>
 
-  <!-- Fixed Left Sidebar (Layout inspired by reference[cite: 7]) -->
+  <!-- Fixed Left Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-profile">
       <div class="sidebar-avatar-wrap">
@@ -56,8 +200,8 @@
     <nav class="sidebar-nav" aria-label="Primary navigation">
       <div class="nav-group-label">On This Page</div>
       <button type="button" class="nav-link active" id="home-btn" data-i18n="nav_home">Home</button>
-      <button type="button" class="nav-link" data-target="#services" data-i18n="nav_services">Expertise &amp; Rates</button>
       <button type="button" class="nav-link" data-target="#about" data-i18n="nav_about">About &amp; Experience</button>
+      <button type="button" class="nav-link" data-target="#services" data-i18n="nav_services">Expertise &amp; Rates</button>
       <button type="button" class="nav-link" data-target="#contact" data-i18n="nav_contact">Contact</button>
 
       <div class="nav-group-label">Other Pages</div>
@@ -72,44 +216,127 @@
     </div>
   </aside>
 
-  <!-- Main Content Area (Right side on desktop) -->
+  <!-- Main Content Area -->
   <main class="main-content">
 
     <!-- HERO SECTION -->
     <section class="hero" id="home">
       <div class="hero-accent-bar"></div>
-      <div class="hero-grid">
-        <div class="hero-text">
-          <span class="section-eyebrow">Dortmund, Germany · Available Remote &amp; DACH / EU</span>
-          <h1 data-i18n="hero_heading">Data Analysis, Data Analytics Data Science, Data pipelines, applied ML, and agentic AI to solve real business chellanges.</h1>
-          <p class="hero-subtitle" data-i18n="hero_subtitle">
-            I help teams to get the true story from their messy data, solve business chellanges to meet their goal, automate process, and deploy agentic AI workflows that save hours every week. As a Data Scientist I know how often we overlook imporatant details simply because its lies behind number and unrecognized patterns. Start with a <strong>free 30 minute discovery call.</strong>No commitment required.
-          </p>
+      <div class="hero-glass-panel">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <span class="section-eyebrow">Dortmund, Germany · Available Remote &amp; DACH / EU</span>
+            <h1 data-i18n="hero_heading">Data Analysis, Data Analytics Data Science, Data pipelines, applied ML, and agentic AI to solve real business chellanges.</h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+              I help teams to get the true story from their messy data, solve business chellanges to meet their goal, automate process, and deploy agentic AI workflows that save hours every week. As a Data Scientist I know how often we overlook imporatant details simply because its lies behind number and unrecognized patterns. Start with a <strong>free 30 minute discovery call.</strong>No commitment required.
+            </p>
 
-          <div class="hero-actions">
-            <button type="button" id="hero-book-btn" class="btn-primary">Book Free 30-Min Call</button>
-            <button type="button" class="btn-secondary nav-jump" data-target="#services">View Services &amp; Rates</button>
+            <div class="hero-actions">
+              <button type="button" id="hero-book-btn" class="btn-primary">Book Free 30-Min Call</button>
+              <button type="button" class="btn-secondary nav-jump" data-target="#services">View Services &amp; Rates</button>
+            </div>
+
+            <div class="resume-buttons">
+              <a href="Assets/Resume_Sadat_Mahmud_EN.pdf" class="text-link" download data-i18n="resume_en">↓ Download Resume (EN PDF)</a>
+              <a href="Assets/Lebenslauf_Sadat_Mahmud-4.pdf" class="text-link" download data-i18n="resume_de">↓ Lebenslauf (DE PDF)</a>
+            </div>
           </div>
 
-          <div class="resume-buttons">
-            <a href="Assets/Resume_Sadat_Mahmud_EN.pdf" class="text-link" download data-i18n="resume_en">↓ Download Resume (EN PDF)</a>
-            <a href="Assets/Lebenslauf_Sadat_Mahmud-4.pdf" class="text-link" download data-i18n="resume_de">↓ Lebenslauf (DE PDF)</a>
-          </div>
-        </div>
-
-        <!-- Swap Assets/foto.jpg for a horizontal/studio photo later if you like -->
-        <div class="hero-photo-card">
-          <img src="Assets/foto.jpg" alt="Sadat Mahmud portrait" class="hero-photo" />
-          <div class="hero-photo-caption">
-            <strong>Sadat Mahmud</strong>
-            <span>Independent Data &amp; AI Consultant</span>
+          <div class="hero-photo-card">
+            <img src="Assets/foto.jpg" alt="Sadat Mahmud portrait" class="hero-photo" />
+            <div class="hero-photo-caption">
+              <strong>Sadat Mahmud</strong>
+              <span>Independent Data &amp; AI Consultant</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SERVICES & PRICING SECTION -->
-    <section class="page-section band-light" id="services">
+    <!-- ABOUT & EXPERIENCE SECTION (Moved above Capabilities) -->
+    <section id="about" class="page-section band-light">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Background</span>
+          <h2 data-i18n="nav_about">About &amp; Experience</h2>
+        </div>
+
+        <div class="about-hero-split">
+          <div class="about-bio">
+            <h3>Engineering rigor meets commercial &amp; operational analytics.</h3>
+            <p>
+              My work sits at the intersection of <strong>data pipelines</strong>, <strong>applied data science</strong>, and <strong>agentic AI automation</strong>. With hands-on experience spanning automated European distribution operations and revenue-focused business analytics, I build systems with Python, SQL, Power BI, FastAPI, n8n, and modern ML/NLP frameworks—focused on turning noisy data into clear, repeatable execution across logistics, marketing, and operations.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Supply Chain &amp; Logistics</span>
+              <span class="tag">Agentic AI &amp; Automation</span>
+              <span class="tag">Data Pipelines &amp; ML</span>
+              <span class="tag">Marketing &amp; Pricing</span>
+            </div>
+          </div>
+
+          <div class="counter-stack">
+            <div class="counter-card">
+              <span class="counter-number">+10%</span>
+              <span class="counter-label">Regional Revenue Lift (Pricing Models)</span>
+            </div>
+            <div class="counter-card">
+              <span class="counter-number">€50/hr</span>
+              <span class="counter-label">Transparent Base Consulting Rate</span>
+            </div>
+            <div class="counter-card">
+              <span class="counter-number">€0</span>
+              <span class="counter-label">Initial 30-Min Discovery Call</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Selected Domain Experience</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-meta">European Supply Chain &amp; Warehouse Operations</span>
+            <h4>Distribution KPI Pipelines, Forecasting &amp; SLA Risk</h4>
+            <p>Worked inside high-volume automated distribution center operations in Germany—building and maintaining reporting pipelines, tracking daily logistics KPIs, and updating operational forecasts to help teams catch bottlenecks early and act on trustworthy numbers.</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-meta">Marketing, Pricing &amp; Business Analytics</span>
+            <h4>Infolink Limited — CRM Automation &amp; Predictive Pricing</h4>
+            <p>Automated cross-departmental CRM workflows and developed predictive pricing models that contributed to a 10% regional revenue increase—replacing slow manual spreadsheets with scalable analytical processes.</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-meta">Advanced Modeling &amp; Applied Systems · Germany &amp; Italy</span>
+            <h4>TU Dortmund &amp; University of Naples Federico II</h4>
+            <p>Combined advanced statistical learning, machine learning, and NLP (M.Sc. Data Science) with an Erasmus+ Blended Intensive Program—architecting real-world data pipelines in international teams alongside an Electrical &amp; Electronic Engineering foundation.</p>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Applied Builds &amp; Beyond Work</h3>
+        <div class="builds-grid">
+          <div class="card build-wide">
+            <span class="card-kicker">Production Prototypes &amp; Agentic AI</span>
+            <h4>SLA Risk Monitoring, FactLens &amp; Human-in-the-Loop Workflows</h4>
+            <p>From an interactive <strong>Supply Chain SLA Risk dashboard</strong> (0.785 ROC-AUC logistic regression model) and <strong>FactLens</strong> (FastAPI + React NLP credibility engine using VADER, DistilBERT, and TF-IDF deduplication) to <strong>agentic AI automation workflows</strong> designed for customer service and internal operations, I turn data science concepts into working tools teams can use right away.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-kicker">Sustainability</span>
+            <h4>Co-Founder, Planet Army</h4>
+            <p>Co-founded a community-driven tree-planting and sustainability initiative rooted in Dhaka &amp; Gazipur—bringing the same long-term, ethical mindset to technology and data projects.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-kicker">Off the Clock</span>
+            <h4>Cooking, Photography &amp; Web Design</h4>
+            <p>Outside of pipelines, agents, and models, I experiment with Continental, Italian, and German cooking, explore visual storytelling, and build clean, responsive websites for local founders and creatives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES, SERVICES & PRICING SECTION -->
+    <section class="page-section" id="services">
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">Capabilities</span>
@@ -265,88 +492,6 @@
       </div>
     </section>
 
-    <!-- ABOUT & EXPERIENCE SECTION -->
-    <section id="about" class="page-section band-light">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">Background</span>
-          <h2 data-i18n="nav_about">About &amp; Experience</h2>
-        </div>
-
-        <div class="about-hero-split">
-          <div class="about-bio">
-            <h3>Engineering rigor meets commercial &amp; operational analytics.</h3>
-            <p>
-              My work sits at the intersection of <strong>data pipelines</strong>, <strong>applied data science</strong>, and <strong>agentic AI automation</strong>. With hands-on experience spanning automated European distribution operations and revenue-focused business analytics, I build systems with Python, SQL, Power BI, FastAPI, n8n, and modern ML/NLP frameworks—focused on turning noisy data into clear, repeatable execution across logistics, marketing, and operations.
-            </p>
-            <div class="tag-row">
-              <span class="tag">Supply Chain &amp; Logistics</span>
-              <span class="tag">Agentic AI &amp; Automation</span>
-              <span class="tag">Data Pipelines &amp; ML</span>
-              <span class="tag">Marketing &amp; Pricing</span>
-            </div>
-          </div>
-
-          <div class="counter-stack">
-            <div class="counter-card">
-              <span class="counter-number">+10%</span>
-              <span class="counter-label">Regional Revenue Lift (Pricing Models)</span>
-            </div>
-            <div class="counter-card">
-              <span class="counter-number">€50/hr</span>
-              <span class="counter-label">Transparent Base Consulting Rate</span>
-            </div>
-            <div class="counter-card">
-              <span class="counter-number">€0</span>
-              <span class="counter-label">Initial 30-Min Discovery Call</span>
-            </div>
-          </div>
-        </div>
-
-        <h3 class="subsection-title">Selected Domain Experience</h3>
-        <div class="timeline">
-          <div class="timeline-item">
-            <span class="timeline-meta">European Supply Chain &amp; Warehouse Operations</span>
-            <h4>Distribution KPI Pipelines, Forecasting &amp; SLA Risk</h4>
-            <p>Worked inside high-volume automated distribution center operations in Germany—building and maintaining reporting pipelines, tracking daily logistics KPIs, and updating operational forecasts to help teams catch bottlenecks early and act on trustworthy numbers.</p>
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-meta">Marketing, Pricing &amp; Business Analytics</span>
-            <h4>Infolink Limited — CRM Automation &amp; Predictive Pricing</h4>
-            <p>Automated cross-departmental CRM workflows and developed predictive pricing models that contributed to a 10% regional revenue increase—replacing slow manual spreadsheets with scalable analytical processes.</p>
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-meta">Advanced Modeling &amp; Applied Systems · Germany &amp; Italy</span>
-            <h4>TU Dortmund &amp; University of Naples Federico II</h4>
-            <p>Combined advanced statistical learning, machine learning, and NLP (M.Sc. Data Science) with an Erasmus+ Blended Intensive Program—architecting real-world data pipelines in international teams alongside an Electrical &amp; Electronic Engineering foundation.</p>
-          </div>
-        </div>
-
-        <h3 class="subsection-title">Applied Builds &amp; Beyond Work</h3>
-        <div class="builds-grid">
-          <div class="card build-wide">
-            <span class="card-kicker">Production Prototypes &amp; Agentic AI</span>
-            <h4>SLA Risk Monitoring, FactLens &amp; Human-in-the-Loop Workflows</h4>
-            <p>From an interactive <strong>Supply Chain SLA Risk dashboard</strong> (0.785 ROC-AUC logistic regression model) and <strong>FactLens</strong> (FastAPI + React NLP credibility engine using VADER, DistilBERT, and TF-IDF deduplication) to <strong>agentic AI automation workflows</strong> designed for customer service and internal operations, I turn data science concepts into working tools teams can use right away.</p>
-          </div>
-
-          <div class="card">
-            <span class="card-kicker">Sustainability</span>
-            <h4>Co-Founder, Planet Army</h4>
-            <p>Co-founded a community-driven tree-planting and sustainability initiative rooted in Dhaka &amp; Gazipur—bringing the same long-term, ethical mindset to technology and data projects.</p>
-          </div>
-
-          <div class="card">
-            <span class="card-kicker">Off the Clock</span>
-            <h4>Cooking, Photography &amp; Web Design</h4>
-            <p>Outside of pipelines, agents, and models, I experiment with Continental, Italian, and German cooking, explore visual storytelling, and build clean, responsive websites for local founders and creatives.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- CONTACT SECTION -->
     <section id="contact" class="page-section">
       <div class="container">
@@ -406,6 +551,31 @@
   <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript"></script>
   <script src="script.js"></script>
 
+  <!-- Subtle Parallax Scroll Motion -->
+  <script>
+    (function () {
+      const layers = document.querySelectorAll('.parallax-layer');
+      if (!layers.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      let ticking = false;
+      function updateParallax() {
+        const y = window.scrollY;
+        layers.forEach((layer) => {
+          const speed = parseFloat(layer.getAttribute('data-speed')) || 0;
+          layer.style.transform = `translate3d(0, ${y * speed}px, 0)`;
+        });
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }, { passive: true });
+    })();
+  </script>
+
   <script type="text/javascript">
     function googleTranslateElementInit() {
       new google.translate.TranslateElement({
@@ -426,7 +596,7 @@
       bottom: 24px;
       right: 24px;
       z-index: 9999;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Source Sans 3", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     #ai-launcher-btn {
       width: 64px;
