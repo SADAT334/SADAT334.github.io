@@ -1,63 +1,359 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Concrete Strength Analysis | Sadat Mahmud</title>
-  <link rel="stylesheet" href="style.css">
+
+  <!-- Shared White & TU-Green Sidebar Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
   <style>
-    /* Professional Formatting for the Content Page */
-    .detail-container { max-width: 900px; margin: 100px auto 50px; padding: 20px; }
-    .content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: start; margin-top: 40px; }
-    .summary-box { background: rgba(255, 255, 255, 0.03); padding: 30px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); }
-    .tech-snapshot { background: rgba(56, 189, 248, 0.05); padding: 25px; border-radius: 16px; border: 1px solid rgba(56, 189, 248, 0.2); }
-    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-    th, td { text-align: left; padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 10px; color: #cbd5e1; }
+    .page-header-band {
+      background: var(--bg-white);
+      padding: 0 2.5rem 2.5rem 2.5rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .page-header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: block;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--tu-green-dark);
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .page-header-inner h1 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      margin: 0 0 0.5rem 0;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+    }
+
+    .page-header-inner p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 720px;
+    }
+
+    .project-hero-img-wrap {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .project-hero-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      background: var(--bg-band);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.75fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .summary-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--tu-green);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .summary-box h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin: 1.75rem 0 0.65rem 0;
+      padding-left: 0.75rem;
+      border-left: 4px solid var(--tu-green);
+    }
+
+    .summary-box h3:first-child {
+      margin-top: 0;
+    }
+
+    .summary-box p {
+      color: var(--text-body);
+      font-size: 0.96rem;
+      line-height: 1.72;
+      margin: 0 0 0.75rem 0;
+    }
+
+    .summary-box ul {
+      padding-left: 1.25rem;
+      margin: 0;
+      color: var(--text-body);
+    }
+
+    .summary-box li {
+      margin-bottom: 0.65rem;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .tech-snapshot {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--tu-green);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+    }
+
+    .tech-snapshot h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin: 0 0 0.85rem 0;
+    }
+
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .tech-table th,
+    .tech-table td {
+      text-align: left;
+      padding: 0.65rem 0.5rem;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.88rem;
+      vertical-align: top;
+    }
+
+    .tech-table th {
+      color: var(--tu-green-dark);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+      background: var(--bg-band);
+    }
+
+    .tech-table td {
+      color: var(--text-body);
+    }
+
+    .tech-table td:first-child {
+      font-weight: 600;
+      color: var(--text-dark);
+      white-space: nowrap;
+    }
+
+    .tech-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 1.5rem;
+    }
+
+    .tech-actions .btn-primary,
+    .tech-actions .btn-secondary {
+      width: 100%;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page-header-band {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .summary-box,
+      .tech-snapshot {
+        padding: 1.35rem;
+      }
+
+      .tech-table td:first-child {
+        white-space: normal;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <main class="detail-container">
-    <a href="projects.html" style="color: #38bdf8; text-decoration: none;">← Back to Projects</a>
-    
-    <h1 style="margin: 20px 0; font-size: 2.5rem;">Concrete Compressive Strength Analysis</h1>
-    
-    <img src="Assets/Projects folder/Project 1/regression.png" alt="Regression Analysis Dashboard" style="width:100%; border-radius:16px; border: 1px solid #38bdf8;">
+  <!-- Mobile Top Header (Shown only on tablets & phones) -->
+  <div class="mobile-topbar">
+    <a href="index.html" class="mobile-brand">
+      <img src="Assets/foto.jpg" alt="Sadat Mahmud" class="mobile-avatar" />
+      <span>Sadat Mahmud</span>
+    </a>
+    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
+  </div>
 
-    <div class="content-grid">
-        <div class="summary-box">
+  <!-- Fixed Left Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-profile">
+      <div class="sidebar-avatar-wrap">
+        <img src="Assets/foto.jpg" alt="Profile picture of Sadat Mahmud" class="sidebar-avatar" />
+      </div>
+      <h2 class="sidebar-name">Sadat Mahmud</h2>
+      <p class="sidebar-role">Data Science · Supply Chain · Agentic AI</p>
+
+      <div class="sidebar-socials" aria-label="Social links">
+        <a href="mailto:sadatmahmud334@gmail.com" title="Email" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sadatmahmud" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="https://github.com/SADAT334" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Primary navigation">
+      <div class="nav-group-label">Main Page</div>
+      <a href="index.html#home" class="nav-link">Home</a>
+      <a href="index.html#services" class="nav-link">Expertise &amp; Rates</a>
+      <a href="index.html#about" class="nav-link">About &amp; Experience</a>
+      <a href="index.html#contact" class="nav-link">Contact</a>
+
+      <div class="nav-group-label">Other Pages</div>
+      <a href="projects.html" class="nav-link active">Projects &amp; Case Studies</a>
+      <a href="blog.html" class="nav-link">Blog Posts ↗</a>
+      <a href="gallery.html" class="nav-link">Photo Gallery ↗</a>
+      <a href="factlens/" class="nav-link factlens-nav-btn">FactLens App ↗</a>
+    </nav>
+
+    <div class="sidebar-translate">
+      <div id="google_translate_element"></div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+
+    <section class="page-header-band">
+      <div class="hero-accent-bar"></div>
+      <div class="page-header-inner">
+        <a href="projects.html" class="back-link">← Back to Projects</a>
+        <span class="section-eyebrow">Predictive Modeling Case Study</span>
+        <h1>Concrete Compressive Strength Analysis</h1>
+        <p>Regression modeling and statistical diagnostics for construction engineering optimization.</p>
+      </div>
+    </section>
+
+    <section class="page-section band-light">
+      <div class="container">
+
+        <div class="project-hero-img-wrap">
+          <img
+            src="Assets/Projects folder/Project 1/regression.png"
+            alt="Regression Analysis Dashboard"
+            class="project-hero-img"
+          />
+        </div>
+
+        <div class="content-grid">
+          <div class="summary-box">
             <h3>Objective</h3>
-            <p style="color: #cbd5e1; line-height: 1.6;">This project addresses a fundamental challenge in civil engineering: predicting the load-bearing capacity of concrete mixtures without relying solely on time-consuming physical testing. By leveraging predictive modeling, we aim to optimize mixture ratios, reduce material waste, and improve structural safety standards.</p>
+            <p>This project addresses a fundamental challenge in civil engineering: predicting the load-bearing capacity of concrete mixtures without relying solely on time-consuming physical testing. By leveraging predictive modeling, we aim to optimize mixture ratios, reduce material waste, and improve structural safety standards.</p>
 
-            <h3>Methodology & Approach</h3>
+            <h3>Methodology &amp; Approach</h3>
             <ul>
-                <li><strong>Exploratory Data Analysis (EDA):</strong> Identified non-linear relationships between components (e.g., Cement, Water, Superplasticizer) and final strength.</li>
-                <li><strong>Feature Engineering:</strong> Employed Best Subset Selection to identify the most statistically significant predictors, reducing model complexity while maintaining predictive power.</li>
-                <li><strong>Diagnostic Validation:</strong> Conducted Multicollinearity Analysis (VIF) to ensure model stability and performed Residual Analysis (Residuals vs. Fitted, Q-Q Plots) to validate homoscedasticity and normality assumptions.</li>
+              <li><strong>Exploratory Data Analysis (EDA):</strong> Identified non-linear relationships between components (e.g., Cement, Water, Superplasticizer) and final strength.</li>
+              <li><strong>Feature Engineering:</strong> Employed Best Subset Selection to identify the most statistically significant predictors, reducing model complexity while maintaining predictive power.</li>
+              <li><strong>Diagnostic Validation:</strong> Conducted Multicollinearity Analysis (VIF) to ensure model stability and performed Residual Analysis (Residuals vs. Fitted, Q-Q Plots) to validate homoscedasticity and normality assumptions.</li>
             </ul>
 
             <h3>Key Findings</h3>
-            <p style="color: #cbd5e1; line-height: 1.6;">The developed regression model successfully accounts for <strong>61.2%</strong> of the observed variation in compressive strength. Statistical analysis confirmed that Cement, Water content, and Age are the primary drivers of strength development. The resulting model serves as a robust decision-support tool for engineers to iterate on concrete formulas effectively.</p>
-        </div>
+            <p>The developed regression model successfully accounts for <strong>61.2%</strong> of the observed variation in compressive strength. Statistical analysis confirmed that Cement, Water content, and Age are the primary drivers of strength development. The resulting model serves as a robust decision-support tool for engineers to iterate on concrete formulas effectively.</p>
+          </div>
 
-        <div class="tech-snapshot">
+          <aside class="tech-snapshot">
             <h3>Technical Stack</h3>
-            <table>
-                <tr><th>Category</th><th>Tools</th></tr>
-                <tr><td>Languages/Libs</td><td>Python, Pandas, Scikit-Learn, Statsmodels, Matplotlib, Seaborn</td></tr>
-                <tr><td>Methods</td><td>Linear Regression, Polynomial Regression, Confidence Intervals</td></tr>
-                <tr><td>Optimization</td><td>Best Subset Selection, AIC, BIC</td></tr>
-                <tr><td>Validation</td><td>VIF, Residual Analysis, Q-Q Plotting</td></tr>
+            <table class="tech-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Tools</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Languages/Libs</td>
+                  <td>Python, Pandas, Scikit-Learn, Statsmodels, Matplotlib, Seaborn</td>
+                </tr>
+                <tr>
+                  <td>Methods</td>
+                  <td>Linear Regression, Polynomial Regression, Confidence Intervals</td>
+                </tr>
+                <tr>
+                  <td>Optimization</td>
+                  <td>Best Subset Selection, AIC, BIC</td>
+                </tr>
+                <tr>
+                  <td>Validation</td>
+                  <td>VIF, Residual Analysis, Q-Q Plotting</td>
+                </tr>
+              </tbody>
             </table>
 
-            <div style="margin-top: 30px;">
-                <a href="https://github.com/SADAT334/Regression-Analysis-to-check-correlations-between-compressive-strength-and-concrete-composition" class="btn" style="display:block; text-align:center; margin-bottom:10px;">View GitHub Repository</a>
-                <a href="Assets/Projects folder/Project 1/Sadat_Mahmud_ICS_P3_Report.pdf" class="btn outline" style="display:block; text-align:center;">Download Full PDF Report</a>
+            <div class="tech-actions">
+              <a href="https://github.com/SADAT334/Regression-Analysis-to-check-correlations-between-compressive-strength-and-concrete-composition" target="_blank" rel="noopener noreferrer" class="btn-primary">View GitHub Repository ↗</a>
+              <a href="Assets/Projects folder/Project 1/Sadat_Mahmud_ICS_P3_Report.pdf" class="btn-secondary" download>Download Full PDF Report</a>
             </div>
+          </aside>
         </div>
-    </div>
+
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <p>© <span id="year"></span> Sadat Mahmud. All rights reserved.</p>
+    </footer>
   </main>
+
+  <script src="script.js"></script>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,de,bn,ar,tr,fr,zh-CN,pt',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
 </body>
 </html>

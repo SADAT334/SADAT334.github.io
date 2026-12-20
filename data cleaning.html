@@ -4,58 +4,284 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Why Data Cleaning Is Important | Sadat Mahmud</title>
+
+  <!-- Shared White & TU-Green Sidebar Stylesheet -->
   <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .page-header-band {
+      background: var(--bg-white);
+      padding: 0 2.5rem 2.5rem 2.5rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .page-header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: block;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--tu-green-dark);
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .page-header-inner h1 {
+      font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+      font-weight: 700;
+      margin: 0 0 0.75rem 0;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text-dark);
+    }
+
+    .article-meta {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .article-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+    }
+
+    .article-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--tu-green);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+    }
+
+    .article-hero-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
+      background: var(--bg-band);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      margin: 0 0 2rem 0;
+    }
+
+    .article-card p {
+      font-size: 1.02rem;
+      line-height: 1.78;
+      color: var(--text-body);
+      margin: 0 0 1.25rem 0;
+    }
+
+    .article-card h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin: 2.25rem 0 0.75rem 0;
+      padding-left: 0.75rem;
+      border-left: 4px solid var(--tu-green);
+      line-height: 1.3;
+    }
+
+    .article-divider {
+      border: 0;
+      border-top: 1px solid var(--border-light);
+      margin: 2.25rem 0 1.75rem 0;
+    }
+
+    .article-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin: 0 0 0.85rem 0;
+    }
+
+    .references {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--text-body);
+      line-height: 1.75;
+    }
+
+    .references li {
+      margin-bottom: 0.45rem;
+      font-size: 0.95rem;
+    }
+
+    .references a {
+      color: var(--tu-green-dark);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .references a:hover {
+      border-bottom-color: var(--tu-green);
+    }
+
+    @media (max-width: 680px) {
+      .page-header-band,
+      .article-wrap {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .article-card {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .article-card p {
+        font-size: 0.98rem;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div id="cosmic-bg" aria-hidden="true">
-    <div class="aurora-borealis-ribbon"></div>
-    <div class="interstellar-nebula-cluster"></div>
-    <div class="ambient-starfield"></div>
+
+  <!-- Mobile Top Header (Shown only on tablets & phones) -->
+  <div class="mobile-topbar">
+    <a href="index.html" class="mobile-brand">
+      <img src="Assets/foto.jpg" alt="Sadat Mahmud" class="mobile-avatar" />
+      <span>Sadat Mahmud</span>
+    </a>
+    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
   </div>
 
-  <header class="main-header">...</header>
+  <!-- Fixed Left Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-profile">
+      <div class="sidebar-avatar-wrap">
+        <img src="Assets/foto.jpg" alt="Profile picture of Sadat Mahmud" class="sidebar-avatar" />
+      </div>
+      <h2 class="sidebar-name">Sadat Mahmud</h2>
+      <p class="sidebar-role">Data Science · Supply Chain · Agentic AI</p>
 
-  <main class="blog-container" style="padding-top: 100px;">
-    <article class="blog-post">
-      <h1>Why Data Cleaning Is More Important Than Choosing the Right Model</h1>
-      <p class="meta">Published: June 16, 2026</p>
-      
-      <img src="Assets/Blog folder/Data Cleaning /Gemini_Generated_Image_jjtjxpjjtjxpjjtj.jpeg" 
-     alt="Data Cleaning Concept" 
-     style="max-width: 100%; height: auto; display: block; border-radius: 12px; margin: 20px 0;">
+      <div class="sidebar-socials" aria-label="Social links">
+        <a href="mailto:sadatmahmud334@gmail.com" title="Email" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sadatmahmud" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="https://github.com/SADAT334" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
 
-      <p>When people think about Data Science, they often imagine machine learning models and sophisticated algorithms. As a Data Science student, I initially thought model selection was the most important step in a project. However, I quickly learned that even the most advanced algorithm cannot compensate for poor-quality data.</p>
-      
-      <p>This realization aligns with the growing idea of <strong>Data-Centric AI</strong>, where improving data quality is often more impactful than constantly improving model architectures.</p>
+    <nav class="sidebar-nav" aria-label="Primary navigation">
+      <div class="nav-group-label">Main Page</div>
+      <a href="index.html#home" class="nav-link">Home</a>
+      <a href="index.html#services" class="nav-link">Expertise &amp; Rates</a>
+      <a href="index.html#about" class="nav-link">About &amp; Experience</a>
+      <a href="index.html#contact" class="nav-link">Contact</a>
 
-      <h2>Data Cleaning Is More Than Removing Missing Values</h2>
-      <p>Most datasets contain problems such as missing values, duplicate observations, inconsistent entries, incorrect data types, and outliers. While modern tools make it easy to detect these, deciding how to handle them requires statistical understanding and domain knowledge.</p>
+      <div class="nav-group-label">Other Pages</div>
+      <a href="projects.html" class="nav-link">Projects &amp; Case Studies ↗</a>
+      <a href="blog.html" class="nav-link active">Blog Posts</a>
+      <a href="gallery.html" class="nav-link">Photo Gallery ↗</a>
+      <a href="factlens/" class="nav-link factlens-nav-btn">FactLens App ↗</a>
+    </nav>
 
-      <h2>Why Data Distribution Matters</h2>
-      <p>Understanding the distribution of the data is critical. For skewed datasets like salaries or housing prices, the mean can be misleading, and the median often provides a better representation.</p>
+    <div class="sidebar-translate">
+      <div id="google_translate_element"></div>
+    </div>
+  </aside>
 
-      <h2>Outliers: Error or Valuable Information?</h2>
-      <p>Should an outlier of €10,000 be removed? It depends on context—it could be a mistake, a high-value customer, or a fraudulent transaction.</p>
+  <!-- Main Content Area -->
+  <main class="main-content">
 
-      <h2>The Importance of Domain Knowledge</h2>
-      <p>Without context, cleaning decisions can introduce new errors. For instance, in healthcare, missing measurements may indicate equipment failure, whereas in finance, they might signal system issues.</p>
+    <section class="page-header-band">
+      <div class="hero-accent-bar"></div>
+      <div class="page-header-inner">
+        <a href="data science Notebook.html" class="back-link">← Back to Data Science Notebook</a>
+        <span class="section-eyebrow">Data-Centric AI</span>
+        <h1>Why Data Cleaning Is More Important Than Choosing the Right Model</h1>
+        <p class="article-meta">Published: June 16, 2026</p>
+      </div>
+    </section>
 
-      <h2>Feature Selection Matters Too</h2>
-      <p>Irrelevant features add noise and reduce model performance. Selecting meaningful variables is key to high-quality data.</p>
+    <section class="page-section band-light">
+      <div class="article-wrap">
+        <article class="article-card">
 
-      <h2>Conclusion</h2>
-      <p>Data cleaning is not just preprocessing; it combines statistics, domain expertise, and critical thinking. Better data contributes more to success than a better algorithm.</p>
+          <img
+            src="Assets/Blog folder/Data Cleaning /Gemini_Generated_Image_jjtjxpjjtjxpjjtj.jpeg"
+            alt="Data Cleaning Concept"
+            class="article-hero-img"
+          />
 
-      <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 30px 0;">
+          <p>When people think about Data Science, they often imagine machine learning models and sophisticated algorithms. As a Data Science student, I initially thought model selection was the most important step in a project. However, I quickly learned that even the most advanced algorithm cannot compensate for poor-quality data.</p>
 
-      <h3>References</h3>
-      <ul class="references">
-        <li><a href="https://dcai.csail.mit.edu/2024/data-centric-model-centric/" target="_blank">What Data-Centric AI Means and Why It Matters</a></li>
-        <li><a href="https://arxiv.org/pdf/2404.04905" target="_blank">Research on Data-Centric AI (arXiv)</a></li>
-        <li><a href="https://arxiv.org/pdf/1904.09483" target="_blank">Data Quality and Machine Learning (arXiv)</a></li>
-        <li><a href="https://www.computersciencejournals.com/ijcai/archives/2026/vol7issue3/" target="_blank">Recent Research on Data Cleaning and AI Systems</a></li>
-      </ul>
-    </article>
+          <p>This realization aligns with the growing idea of <strong>Data-Centric AI</strong>, where improving data quality is often more impactful than constantly improving model architectures.</p>
+
+          <h2>Data Cleaning Is More Than Removing Missing Values</h2>
+          <p>Most datasets contain problems such as missing values, duplicate observations, inconsistent entries, incorrect data types, and outliers. While modern tools make it easy to detect these, deciding how to handle them requires statistical understanding and domain knowledge.</p>
+
+          <h2>Why Data Distribution Matters</h2>
+          <p>Understanding the distribution of the data is critical. For skewed datasets like salaries or housing prices, the mean can be misleading, and the median often provides a better representation.</p>
+
+          <h2>Outliers: Error or Valuable Information?</h2>
+          <p>Should an outlier of €10,000 be removed? It depends on context—it could be a mistake, a high-value customer, or a fraudulent transaction.</p>
+
+          <h2>The Importance of Domain Knowledge</h2>
+          <p>Without context, cleaning decisions can introduce new errors. For instance, in healthcare, missing measurements may indicate equipment failure, whereas in finance, they might signal system issues.</p>
+
+          <h2>Feature Selection Matters Too</h2>
+          <p>Irrelevant features add noise and reduce model performance. Selecting meaningful variables is key to high-quality data.</p>
+
+          <h2>Conclusion</h2>
+          <p>Data cleaning is not just preprocessing; it combines statistics, domain expertise, and critical thinking. Better data contributes more to success than a better algorithm.</p>
+
+          <hr class="article-divider" />
+
+          <h3>References</h3>
+          <ul class="references">
+            <li><a href="https://dcai.csail.mit.edu/2024/data-centric-model-centric/" target="_blank" rel="noopener noreferrer">What Data-Centric AI Means and Why It Matters</a></li>
+            <li><a href="https://arxiv.org/pdf/2404.04905" target="_blank" rel="noopener noreferrer">Research on Data-Centric AI (arXiv)</a></li>
+            <li><a href="https://arxiv.org/pdf/1904.09483" target="_blank" rel="noopener noreferrer">Data Quality and Machine Learning (arXiv)</a></li>
+            <li><a href="https://www.computersciencejournals.com/ijcai/archives/2026/vol7issue3/" target="_blank" rel="noopener noreferrer">Recent Research on Data Cleaning and AI Systems</a></li>
+          </ul>
+
+        </article>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <p>© <span id="year"></span> Sadat Mahmud. All rights reserved.</p>
+    </footer>
   </main>
+
+  <script src="script.js"></script>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,de,bn,ar,tr,fr,zh-CN,pt',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
 </body>
 </html>
