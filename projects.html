@@ -1,85 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects &amp; Case Studies | Sadat Mahmud</title>
-    <!-- Link to your main stylesheet to ensure theme consistency -->
-    <link rel="stylesheet" href="style.css"> 
-    <style>
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects &amp; Case Studies | Sadat Mahmud</title>
 
-        .projects-grid .bento-box {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
+  <!-- Shared White & TU-Green Sidebar Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
 
-        .projects-grid .bento-box:hover {
-            transform: translateY(-4px);
-            border-color: #38bdf8 !important;
-        }
+  <style>
+    .page-header-band {
+      background: var(--bg-white);
+      padding: 0 2.5rem 2.75rem 2.5rem;
+      border-bottom: 1px solid var(--border-light);
+    }
 
-        @media (max-width: 720px) {
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    .page-header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--tu-green-dark);
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .page-header-inner h1 {
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-weight: 700;
+      margin: 0 0 0.5rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .page-header-inner p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 680px;
+    }
+
+    .projects-group {
+      margin-bottom: 3.5rem;
+    }
+
+    .projects-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--tu-green);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--tu-green);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0 0 0.65rem 0;
+      color: var(--text-dark);
+    }
+
+    .project-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text-body);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      align-self: flex-start;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--tu-green-dark);
+      text-decoration: none;
+      padding: 0.5rem 0.95rem;
+      background: var(--tu-green-soft);
+      border: 1px solid var(--tu-green);
+      border-radius: 4px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .project-link:hover {
+      background: var(--tu-green);
+      color: #FFFFFF;
+    }
+
+    .placeholder-card {
+      background: var(--bg-white);
+      border: 1px dashed #BFC9BC;
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .placeholder-card p {
+      margin: 0;
+    }
+
+    @media (max-width: 760px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page-header-band {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Header Block (Copy from your blog.html) -->
-    <header>
-        <!-- Your navigation/header code here -->
-    </header>
+  <!-- Mobile Top Header (Shown only on tablets & phones) -->
+  <div class="mobile-topbar">
+    <a href="index.html" class="mobile-brand">
+      <img src="Assets/foto.jpg" alt="Sadat Mahmud" class="mobile-avatar" />
+      <span>Sadat Mahmud</span>
+    </a>
+    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
+  </div>
 
-    <main class="section" style="max-width: 960px; margin: 100px auto; padding: 20px;">
-        <h2 class="glitch-title" style="text-align: center; margin-bottom: 40px;">Projects &amp; Case Studies</h2>
+  <!-- Fixed Left Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-profile">
+      <div class="sidebar-avatar-wrap">
+        <img src="Assets/foto.jpg" alt="Profile picture of Sadat Mahmud" class="sidebar-avatar" />
+      </div>
+      <h2 class="sidebar-name">Sadat Mahmud</h2>
+      <p class="sidebar-role">Data Science · Supply Chain · Agentic AI</p>
 
-        <!-- Data Science Section (Bento Matrix Style) -->
-        <section class="bento-matrix" style="margin-bottom: 50px;">
-            <h3 style="color: #38bdf8; margin-bottom: 20px;">Data Science Pipelines</h3>
-            
-            <div class="projects-grid">
-                <!-- Card 1: Concrete Strength Analysis -->
-                <div class="bento-box" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); padding: 30px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);">
-                    <div>
-                        <h4>Concrete Strength Analysis</h4>
-                        <p style="line-height: 1.6; color: #cbd5e1; margin: 12px 0 20px;">Predictive regression modeling for construction engineering optimization.</p>
-                    </div>
-                    <a href="project-concrete.html" class="btn" style="color: #10b981; text-decoration: none; font-weight: bold;">View Case Study →</a>
-                </div>
-
-                <!-- Card 2: Supply Chain SLA Risk Monitoring -->
-                <div class="bento-box" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); padding: 30px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);">
-                    <div>
-                        <h4>Supply Chain SLA Risk Monitoring via &sigma;-Algebras</h4>
-                        <p style="line-height: 1.6; color: #cbd5e1; margin: 12px 0 20px;">Measure-theoretic event modeling (&Omega;, index notation, &sigma;-algebra closure) and logistic regression SLA breach prediction (0.785 ROC-AUC).</p>
-                    </div>
-                    <a href="supply-chain-sla.html" class="btn" style="color: #10b981; text-decoration: none; font-weight: bold;">View Case Study →</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Placeholder for future sections -->
-        <section class="bento-matrix">
-            <h3 style="color: #38bdf8; margin-bottom: 20px;">Research &amp; Development</h3>
-            <div class="bento-box" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); padding: 20px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);">
-                <p style="color: #94a3b8;">Additional research projects coming soon...</p>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer Block (Copy from your blog.html) -->
-    <footer>
-        <!-- Your footer code here -->
-    </footer>
-
-</body>
-</html>
+      <div class="sidebar-socials" aria-label="Social links">
+        <a href="mailto:sadatmahmud334@gmail.com" title="Email" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sadatmahmud" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604
