@@ -153,4 +153,77 @@
     </div>
 
     <nav class="sidebar-nav" aria-label="Primary navigation">
-      <div class="nav-group-label">
+      <div class="nav-group-label">Main Page</div>
+      <a href="index.html#home" class="nav-link">Home</a>
+      <a href="index.html#services" class="nav-link">Expertise &amp; Rates</a>
+      <a href="index.html#about" class="nav-link">About &amp; Experience</a>
+      <a href="index.html#contact" class="nav-link">Contact</a>
+
+      <div class="nav-group-label">Other Pages</div>
+      <a href="projects.html" class="nav-link">Projects &amp; Case Studies ↗</a>
+      <a href="blog.html" class="nav-link">Blog Posts ↗</a>
+      <a href="gallery.html" class="nav-link active">Photo Gallery</a>
+      <a href="factlens/" class="nav-link factlens-nav-btn">FactLens App ↗</a>
+    </nav>
+
+    <div class="sidebar-translate">
+      <div id="google_translate_element"></div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+
+    <section class="page-header-band">
+      <div class="hero-accent-bar"></div>
+      <div class="page-header-inner">
+        <a href="index.html" class="back-link">← Back to Home</a>
+        <span class="section-eyebrow">Photo Gallery</span>
+        <h1>Visual Observations</h1>
+        <p>A collection of moments from my professional collaborations, competitions, and personal journey.</p>
+      </div>
+    </section>
+
+    <section class="page-section band-light">
+      <div class="container">
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <img src="Assets/Gallery/Westenergie.jpg" alt="Westenergie Cup Team" />
+            <div class="gallery-caption">
+              <span class="card-kicker">26.06.2026 • Essen, Germany</span>
+              <h3><span class="westenergie-accent">Westenergie</span> Cup</h3>
+              <p>
+                Securing 5th place at the Westenergie Cup was a highlight of my recent team collaborations.
+                This competition tested our ability to solve complex problems under strict time constraints.
+                Beyond the rank, the experience reinforced the importance of clear communication and
+                role specialization in high-stakes technical environments.
+              </p>
+            </div>
+          </article>
+
+          <!-- Add more gallery cards by duplicating the <article class="gallery-card"> block above -->
+        </div>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <p>© <span id="year"></span> Sadat Mahmud. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,de,bn,ar,tr,fr,zh-CN,pt',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
