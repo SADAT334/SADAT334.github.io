@@ -256,69 +256,293 @@
     <!-- ABOUT & EXPERIENCE SECTION (Moved above Capabilities) -->
     <section id="about" class="page-section band-light">
       <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">Background</span>
-          <h2 data-i18n="nav_about">About &amp; Experience</h2>
-        </div>
+      <div class="section-head">
+     <!-- INTERACTIVE USP MODULE -->
+<div class="usp-module">
+  <div class="section-head" style="margin-bottom: 1.5rem;">
+    <span class="section-eyebrow">Why Work With Me</span>
+    <h2>Three countries, one habit: turning messy data into answers.</h2>
+  </div>
 
-        <div class="about-hero-split">
-          <div class="about-bio">
-            <h3>Engineering rigor meets commercial &amp; operational analytics.</h3>
-            <p>
-              My work sits at the intersection of <strong>data pipelines</strong>, <strong>applied data science</strong>, and <strong>agentic AI automation</strong>. With hands-on experience spanning automated European distribution operations and revenue-focused business analytics, I build systems with Python, SQL, Power BI, FastAPI, n8n, and modern ML/NLP frameworks—focused on turning noisy data into clear, repeatable execution across logistics, marketing, and operations.
-            </p>
-            <div class="tag-row">
-              <span class="tag">Supply Chain &amp; Logistics</span>
-              <span class="tag">Agentic AI &amp; Automation</span>
-              <span class="tag">Data Pipelines &amp; ML</span>
-              <span class="tag">Marketing &amp; Pricing</span>
-            </div>
-          </div>
+  <!-- Minimal Tab Bar -->
+  <div class="usp-tabs" role="tablist" aria-label="USP Highlights">
+    <button type="button" class="usp-tab active" data-tab="usp-impact" role="tab" aria-selected="true">Proof &amp; Impact</button>
+    <button type="button" class="usp-tab" data-tab="usp-journey" role="tab" aria-selected="false">3-Country Path</button>
+    <button type="button" class="usp-tab" data-tab="usp-approach" role="tab" aria-selected="false">Problem → Fix</button>
+  </div>
 
-          <div class="counter-stack">
-            <div class="counter-card">
-              <span class="counter-number">+10%</span>
-              <span class="counter-label">Regional Revenue Lift (Pricing Models)</span>
-            </div>
-            <div class="counter-card">
-              <span class="counter-number">€50/hr</span>
-              <span class="counter-label">Transparent Base Consulting Rate</span>
-            </div>
-            <div class="counter-card">
-              <span class="counter-number">€0</span>
-              <span class="counter-label">Initial 30-Min Discovery Call</span>
-            </div>
-          </div>
-        </div>
+  <!-- Tab 1: Big Numbers (Default View) -->
+  <div class="usp-panel active" id="usp-impact" role="tabpanel">
+    <div class="usp-stat-grid">
+      <div class="usp-stat-card">
+        <span class="usp-big">+10%</span>
+        <span class="usp-label">Regional Revenue Lift</span>
+        <span class="usp-sub">Pricing models (R² = 61.2%)</span>
+      </div>
+      <div class="usp-stat-card">
+        <span class="usp-big">Top 6%</span>
+        <span class="usp-label">Westenergie Cup</span>
+        <span class="usp-sub">5th of 94 teams · Business Sim</span>
+      </div>
+      <div class="usp-stat-card">
+        <span class="usp-big">0.785</span>
+        <span class="usp-label">ROC-AUC Score</span>
+        <span class="usp-sub">Supply Chain SLA Risk Model</span>
+      </div>
+    </div>
+  </div>
 
-        <h3 class="subsection-title">Selected Domain Experience</h3>
+  <!-- Tab 2: 3-Country Visual Path -->
+  <div class="usp-panel" id="usp-journey" role="tabpanel">
+    <div class="usp-stat-grid">
+      <div class="usp-stat-card">
+        <span class="usp-step">01 · Bangladesh</span>
+        <span class="usp-title">B.Sc. Engineering</span>
+        <span class="usp-sub">EEE foundation · AIUB</span>
+      </div>
+      <div class="usp-stat-card">
+        <span class="usp-step">02 · Italy</span>
+        <span class="usp-title">Erasmus+ BIP</span>
+        <span class="usp-sub">International data teams</span>
+      </div>
+      <div class="usp-stat-card">
+        <span class="usp-step">03 · Germany</span>
+        <span class="usp-title">M.Sc. Data Science</span>
+        <span class="usp-sub">TU Dortmund · EN &amp; DE (B1)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 3: Problem -> Solution Flow -->
+  <div class="usp-panel" id="usp-approach" role="tabpanel">
+    <div class="usp-flow">
+      <div class="usp-flow-item">
+        <span class="usp-flow-tag">Messy Inputs</span>
+        <strong>Manual reports &amp; noise</strong>
+      </div>
+      <span class="usp-arrow" aria-hidden="true">→</span>
+      <div class="usp-flow-item highlight">
+        <span class="usp-flow-tag">Applied Build</span>
+        <strong>Python · SQL · AI · BI</strong>
+      </div>
+      <span class="usp-arrow" aria-hidden="true">→</span>
+      <div class="usp-flow-item">
+        <span class="usp-flow-tag">Clear Output</span>
+        <strong>Decisions teams actually use</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .usp-module {
+    margin-bottom: 2.5rem;
+  }
+
+  .usp-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 0.35rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .usp-tab {
+    background: transparent;
+    border: none;
+    padding: 0.5rem 1.05rem;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-body);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .usp-tab:hover {
+    color: var(--tu-green-dark);
+  }
+
+  .usp-tab.active {
+    background: var(--tu-green);
+    color: #FFFFFF;
+  }
+
+  .usp-panel {
+    display: none;
+    animation: uspFade 0.25s ease;
+  }
+
+  .usp-panel.active {
+    display: block;
+  }
+
+  @keyframes uspFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .usp-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .usp-stat-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-light);
+    border-top: 3px solid var(--tu-green);
+    border-radius: var(--radius);
+    padding: 1.35rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .usp-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--tu-green);
+  }
+
+  .usp-big {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--tu-green-dark);
+    line-height: 1.1;
+  }
+
+  .usp-step {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tu-green-dark);
+  }
+
+  .usp-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-top: 0.15rem;
+  }
+
+  .usp-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .usp-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .usp-flow {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .usp-flow-item {
+    flex: 1;
+    min-width: 180px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .usp-flow-item.highlight {
+    background: var(--tu-green-soft);
+    border-color: var(--tu-green);
+  }
+
+  .usp-flow-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tu-green-dark);
+  }
+
+  .usp-arrow {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--tu-green);
+  }
+
+  @media (max-width: 720px) {
+    .usp-stat-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .usp-arrow {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const tabs = document.querySelectorAll('.usp-tab');
+    const panels = document.querySelectorAll('.usp-panel');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('data-tab');
+
+        tabs.forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        panels.forEach((p) => p.classList.remove('active'));
+
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        const targetPanel = document.getElementById(targetId);
+        if (targetPanel) targetPanel.classList.add('active');
+      });
+    });
+  })();
+</script>
+
+        <h3 class="subsection-title">Here is my Historical Data</h3>
         <div class="timeline">
           <div class="timeline-item">
-            <span class="timeline-meta">European Supply Chain &amp; Warehouse Operations</span>
-            <h4>Distribution KPI Pipelines, Forecasting &amp; SLA Risk</h4>
-            <p>Worked inside high-volume automated distribution center operations in Germany—building and maintaining reporting pipelines, tracking daily logistics KPIs, and updating operational forecasts to help teams catch bottlenecks early and act on trustworthy numbers.</p>
+            <span class="timeline-meta">Levi Strauss &amp; Co., Dorsten, Germany (Sep-Nov 2026)</span>
+            <h4>Data Warehouse Analyst (Werkstudent)</h4>
+            <p>Maintained supply chain KPIs, European reporting pipelines, and Excel/Power BI workflows inside an automated distribution center.</p>
+          </div>
+S
+          <div class="timeline-item">
+            <span class="timeline-meta">Infolink Limited, Business Analytics</span>
+            <h4>CRM Automation &amp; Predictive Pricing</h4>
+            <p>Automated cross-department CRM workflows and built regression pricing models (<strong>R² = 61.2%</strong>) driving a <strong>+10% regional revenue lift</strong>.</p>
           </div>
 
           <div class="timeline-item">
-            <span class="timeline-meta">Marketing, Pricing &amp; Business Analytics</span>
-            <h4>Infolink Limited — CRM Automation &amp; Predictive Pricing</h4>
-            <p>Automated cross-departmental CRM workflows and developed predictive pricing models that contributed to a 10% regional revenue increase—replacing slow manual spreadsheets with scalable analytical processes.</p>
+            <span class="timeline-meta">Independent &amp; GitHub · Applied AI</span>
+            <h4>Production APIs &amp; Decision Apps</h4>
+            <p>Deployed <strong>FactLens API</strong> (FastAPI, VADER, DistilBERT, TF-IDF), an <strong>SLA Risk Dashboard</strong> (0.785 ROC-AUC), and custom AI/web MVPs for local founders.</p>
           </div>
 
           <div class="timeline-item">
-            <span class="timeline-meta">Advanced Modeling &amp; Applied Systems · Germany &amp; Italy</span>
-            <h4>TU Dortmund &amp; University of Naples Federico II</h4>
-            <p>Combined advanced statistical learning, machine learning, and NLP (M.Sc. Data Science) with an Erasmus+ Blended Intensive Program—architecting real-world data pipelines in international teams alongside an Electrical &amp; Electronic Engineering foundation.</p>
+            <span class="timeline-meta">Germany · Italy · Bangladesh</span>
+            <h4>M.Sc. Data Science · Erasmus+ · B.Sc. EEE</h4>
+            <p>TU Dortmund (current), University of Naples Federico II (Erasmus+), and AIUB. Fluent in English, working in German (B1).</p>
           </div>
         </div>
-
-        <h3 class="subsection-title">Applied Builds &amp; Beyond Work</h3>
-        <div class="builds-grid">
-          <div class="card build-wide">
-            <span class="card-kicker">Production Prototypes &amp; Agentic AI</span>
-            <h4>SLA Risk Monitoring, FactLens &amp; Human-in-the-Loop Workflows</h4>
-            <p>From an interactive <strong>Supply Chain SLA Risk dashboard</strong> (0.785 ROC-AUC logistic regression model) and <strong>FactLens</strong> (FastAPI + React NLP credibility engine using VADER, DistilBERT, and TF-IDF deduplication) to <strong>agentic AI automation workflows</strong> designed for customer service and internal operations, I turn data science concepts into working tools teams can use right away.</p>
-          </div>
 
           <div class="card">
             <span class="card-kicker">Sustainability</span>
@@ -329,7 +553,7 @@
           <div class="card">
             <span class="card-kicker">Off the Clock</span>
             <h4>Cooking, Photography &amp; Web Design</h4>
-            <p>Outside of pipelines, agents, and models, I experiment with Continental, Italian, and German cooking, explore visual storytelling, and build clean, responsive websites for local founders and creatives.</p>
+            <p>Outside of pipelines, agents, and models, I experiment with Continental, Italian, and German cooking, like watching movies, reading books,swimming,and build websites for local founders and creatives.</p>
           </div>
         </div>
       </div>
