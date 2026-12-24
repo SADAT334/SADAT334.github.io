@@ -567,83 +567,219 @@
       </div>
     </section>
 
-    <!-- CAPABILITIES, SERVICES & PRICING SECTION -->
-    <section class="page-section" id="services">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">Capabilities</span>
-          <h2>What I Help Teams Build &amp; Fix</h2>
-          <p class="section-desc">Practical analytics, clean engineering, and automation across operations and commercial teams.</p>
-        </div>
+<!-- SKILLS IN PRACTICE (INTERACTIVE SWITCHER) -->
+<section class="page-section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Skills in Practice</span>
+      <h2>Data Science, built to be used by real teams.</h2>
+      <p class="section-desc">
+        Finishing my M.Sc. in Data Science at TU Dortmund. Pick an area to see how I work and where I’ve actually applied it.
+      </p>
+    </div>
 
-        <div class="services-grid">
-          <div class="card">
-            <span class="card-kicker">Core Specialization</span>
-            <h3>Supply Chain, Logistics &amp; Warehouse Analytics</h3>
-            <p>Operational bottlenecks hide in disconnected reports. I build KPI pipelines, SLA risk monitoring models, and forecasting systems that help distribution and warehouse teams spot delays early and keep service levels on track.</p>
-          </div>
+    <div class="ds-switcher">
+      <!-- 5 Matching Disciplines (Tabs) -->
+      <div class="ds-pills" role="tablist" aria-label="Core areas">
+        <button type="button" class="ds-pill active" data-ds="ds-science" role="tab" aria-selected="true">Data Science</button>
+        <button type="button" class="ds-pill" data-ds="ds-stats" role="tab" aria-selected="false">Statistics</button>
+        <button type="button" class="ds-pill" data-ds="ds-ml" role="tab" aria-selected="false">Machine Learning</button>
+        <button type="button" class="ds-pill" data-ds="ds-analytics" role="tab" aria-selected="false">Analytics &amp; BI</button>
+        <button type="button" class="ds-pill" data-ds="ds-ai" role="tab" aria-selected="false">AI &amp; Apps</button>
+      </div>
 
-          <div class="card">
-            <span class="card-kicker">Automation &amp; Intelligence</span>
-            <h3>Agentic AI &amp; ML Automation</h3>
-            <p>From human-in-the-loop AI agents and workflow automation (n8n, FastAPI, LLM orchestration) to end-to-end machine learning pipelines, I turn repetitive manual analysis into dependable systems your team can run and trust.</p>
-          </div>
-
-          <div class="card">
-            <span class="card-kicker">Commercial Data Science</span>
-            <h3>Marketing, Pricing &amp; Revenue Analytics</h3>
-            <p>Data science goes beyond operations. I build predictive pricing models, CRM workflow automations, campaign performance tracking, and customer analytics that connect raw data directly to revenue growth.</p>
-          </div>
-
-          <div class="card">
-            <span class="card-kicker">Data Engineering</span>
-            <h3>Messy Data &amp; Automated Pipelines</h3>
-            <p>Before any model or dashboard works, the data has to be trustworthy. I clean inconsistent spreadsheets, consolidate fragmented sources into structured SQL/Python pipelines, and automate recurring reporting.</p>
-          </div>
-
-          <div class="card">
-            <span class="card-kicker">BI &amp; Decision Apps</span>
-            <h3>Interactive Dashboards &amp; Decision Apps</h3>
-            <p>Static slides age fast. I turn models and SQL pipelines into live Power BI dashboards, Streamlit tools, and lightweight web apps so non-technical teams can explore scenarios and filter KPIs without code.</p>
-          </div>
-
-          <div class="card">
-            <span class="card-kicker">Unstructured Data</span>
-            <h3>Text Intelligence &amp; Applied NLP</h3>
-            <p>Not all business data sits in neat tables. I build NLP pipelines for sentiment tracking, deduplication, classification, and signal extraction from reviews, tickets, and news feeds using practical transformer models.</p>
+      <!-- Content Card -->
+      <div class="ds-card">
+        <div class="ds-panel active" id="ds-science" role="tabpanel">
+          <h3>Deep statistical work on my side, a clear story on yours.</h3>
+          <p>When I dive into a project, I choose statistical analysis and modeling based on the specific business goal mapping tables and automating ETL where needed. When I step back out, I turn that work into a clear story and visualization so my team and stakeholders immediately see what’s happening and what to do next.</p>
+          <div class="ds-meta">
+            <span><strong>Where I've done this:</strong> Levi Strauss &amp; Co. (BigQuery migration prep, KPI checks) · Led a 10-person analyst team at Infolink Limited</span>
+            <span class="ds-tools">Python · SQL (PostgreSQL, BigQuery) · Power Query</span>
           </div>
         </div>
 
-        <!-- PRICING MODELS -->
-        <div class="pricing-grid">
-          <div class="card pricing-card">
-            <div class="pricing-header">
-              <span class="card-kicker">Flexible Advisory</span>
-              <span class="price-pill">€50 / hr</span>
-            </div>
-            <h3>Hourly Consulting &amp; Diagnostics</h3>
-            <p>Best for troubleshooting messy datasets, auditing KPI pipelines, optimizing existing SQL/Python/Power BI setups, or scoping ML and agentic AI ideas—billed strictly for the hours you use.</p>
-            <ul class="service-list">
-              <li>Data quality audits &amp; root-cause analysis</li>
-              <li>Warehouse, logistics &amp; marketing KPI diagnostics</li>
-              <li>1-on-1 architecture &amp; AI workflow advisory</li>
-            </ul>
-          </div>
-
-          <div class="card pricing-card featured">
-            <div class="pricing-header">
-              <span class="card-kicker">End-to-End Delivery</span>
-              <span class="price-pill outline">Custom Package</span>
-            </div>
-            <h3>Fixed-Scope Project Builds</h3>
-            <p>Prefer predictable budgeting for a full build? We agree on scope, milestones, and a single fixed fee upfront—delivering a tested, documented system with no surprise billing.</p>
-            <ul class="service-list">
-              <li>Automated data pipelines, ETL &amp; BI dashboards</li>
-              <li>SLA risk, forecasting &amp; predictive pricing models</li>
-              <li>Agentic AI workflows, FastAPI backends &amp; web tools</li>
-            </ul>
+        <div class="ds-panel" id="ds-stats" role="tabpanel">
+          <h3>Numbers speak—when you ask them the right questions.</h3>
+          <p>I test assumptions, compare models carefully, and rely on sound statistical theory so conclusions hold up under scrutiny rather than chasing a lucky correlation.</p>
+          <div class="ds-meta">
+            <span><strong>Where I've done this:</strong> Bayesian GLMs in R (car pricing) · ANOVA / Tukey-HSD (real estate, p = 0.0219)</span>
+            <span class="ds-tools">Inference · Statistical Learning · A/B Testing · Simulation-Based Inference</span>
           </div>
         </div>
+
+        <div class="ds-panel" id="ds-ml" role="tabpanel">
+          <h3>Models that explain themselves, not black boxes.</h3>
+          <p>I focus on regression, classification, and forecasting where you can actually see what drives the prediction and measure performance honestly.</p>
+          <div class="ds-meta">
+            <span><strong>Where I've done this:</strong> Predictive pricing models (+10% revenue lift) · SLA Risk Model (0.785 ROC-AUC) · Concrete strength regression (R² = 61.2%)</span>
+            <span class="ds-tools">Scikit-learn · Statsmodels · Pandas · NumPy</span>
+          </div>
+        </div>
+
+        <div class="ds-panel" id="ds-analytics" role="tabpanel">
+          <h3>Dashboards and reports people actually open on Monday morning.</h3>
+          <p>I build KPI tracking, automated reporting, and interactive views that replace repetitive manual spreadsheets and make weekly planning easier—including light workflow automation with Power Automate and Microsoft Fabric.</p>
+          <div class="ds-meta">
+            <span><strong>Where I've done this:</strong> Weekly KPI forecasts &amp; dashboard monitoring at Levi’s · 20+ stakeholder reports &amp; CRM automation at Infolink</span>
+            <span class="ds-tools">Power BI (DAX) · Looker Studio · Streamlit · Tableau · Excel · Power Automate · Microsoft Fabric (basics)</span>
+          </div>
+        </div>
+
+        <div class="ds-panel" id="ds-ai" role="tabpanel">
+          <h3>Working prototypes instead of slide decks.</h3>
+          <p>I build chatbots, lightweight APIs, and agentic AI workflows—with a realistic eye for the fact that agentic AI isn't right for every organization yet. I care about knowing both where to use it and where a simpler, more reliable approach wins.</p>
+          <div class="ds-meta">
+            <span><strong>Where I've done this:</strong> AI Utility Triage (~1.5s routing, n8n + Groq) · FactLens (FastAPI, React, DistilBERT, VADER) · 2nd place, TU Startup Weekend</span>
+            <span class="ds-tools">FastAPI · n8n · LLMs &amp; Chatbots · Streamlit · HTML/CSS/JS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiet bottom note -->
+      <div class="ds-footnote">
+        <strong>How I fit in:</strong> Open to Data Science, Analytics, AI, and Consulting roles. Beyond the code, I bring experience leading a 10-person team, placing <strong>5th of 94</strong> in the Westenergie Manager Cup, and working in international teams across Germany, Italy, and Bangladesh.
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ds-switcher {
+    max-width: 960px;
+  }
+
+  .ds-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .ds-pill {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--border-light);
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-body);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .ds-pill:hover {
+    border-color: var(--tu-green);
+    color: var(--tu-green-dark);
+  }
+
+  .ds-pill.active {
+    background: var(--tu-green);
+    border-color: var(--tu-green);
+    color: #FFFFFF;
+  }
+
+  .ds-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-light);
+    border-top: 4px solid var(--tu-green);
+    border-radius: var(--radius);
+    padding: 1.9rem 2rem;
+    min-height: 195px;
+    box-shadow: 0 10px 26px rgba(30, 36, 33, 0.04);
+  }
+
+  .ds-panel {
+    display: none;
+    animation: dsFade 0.22s ease;
+  }
+
+  .ds-panel.active {
+    display: block;
+  }
+
+  @keyframes dsFade {
+    from { opacity: 0; transform: translateY(5px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .ds-panel h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0 0 0.65rem 0;
+  }
+
+  .ds-panel p {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-body);
+    margin: 0 0 1.2rem 0;
+    max-width: 760px;
+  }
+
+  .ds-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-light);
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .ds-meta strong {
+    color: var(--text-dark);
+  }
+
+  .ds-tools {
+    font-weight: 600;
+    color: var(--tu-green-dark);
+  }
+
+  .ds-footnote {
+    margin-top: 1rem;
+    padding: 0.9rem 1.15rem;
+    background: rgba(240, 246, 230, 0.65);
+    border-left: 3px solid var(--tu-green);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-body);
+  }
+
+  @media (max-width: 680px) {
+    .ds-card {
+      padding: 1.35rem 1.25rem;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const pills = document.querySelectorAll('.ds-pill');
+    const panels = document.querySelectorAll('.ds-panel');
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-ds');
+        pills.forEach((p) => {
+          p.classList.remove('active');
+          p.setAttribute('aria-selected', 'false');
+        });
+        panels.forEach((panel) => panel.classList.remove('active'));
+
+        pill.classList.add('active');
+        pill.setAttribute('aria-selected', 'true');
+        const activePanel = document.getElementById(target);
+        if (activePanel) activePanel.classList.add('active');
+      });
+    });
+  })();
+</script>
 
         <!-- CONSULTATION & LIVE WEATHER STRIP -->
         <div class="toolkit">
